@@ -1,0 +1,4 @@
+# Ignore KiCad temporary lock files and auto-backups
+*.lck
+.history/
+*-backups/
