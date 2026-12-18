@@ -24,12 +24,36 @@
 
 ---
 
-## Session 2: December 17, 2026 — 
-**Time Spent:** Started at 8:45 AM 
+## Session 2: December 17, 2026 — Schematic ERC & Footprint Assignment
+**Time Spent:** Started at 8:30 PM - Finished at 11:30 PM
 
 ### What I Did
-
+- Finished wiring the output stage of the `MP8859GQ-0000-Z`, including the `10mΩ` current shunt resistor (`R5`), `INA226AIDGSR` voltage/current monitor, and `SS34` output diode.
+- Added `PWR_FLAG` symbols to the `+20V` and `VSYS_5V` nets so KiCad could properly recognize the incoming power connections. I also added No-Connect flags to the unused Raspberry Pi Pico GPIO pins.
+- Ran KiCad's Electrical Rules Checker (ERC) and worked through the remaining errors, mainly involving net label connections and power pins. After fixing them, the schematic passed with **0 errors**.
+- Assigned footprints to all 35 components, including `0805`, `1206`, and `2512` SMD packages, SMA/SMB diodes, the EC11 rotary encoder, screw terminals, and pin headers.
 
 ### Challenges & Decisions
+- **Pico `AGND` vs. `GND` Conflict:** I ran into an ERC error because KiCad's Raspberry Pi Pico symbol treats both `GND` and `AGND` as power output pins. Since these grounds are already connected internally on the Pico module, I marked `AGND` as No-Connect in the schematic to resolve the conflict.
+- **Choosing the Shunt Resistor & Output Terminals:** I went with a `2512` footprint for the `10mΩ` shunt resistor to accommodate a higher-power resistor, and a 5.0mm Phoenix screw terminal (`J2`) for the output connections. Since the supply is designed to deliver up to 3A, I wanted to make sure the output connections were secure.
 
 ### Next Steps
+- Move the completed schematic into KiCad's PCB Editor, import all 35 components, configure the 4-layer board stackup, and start arranging and routing the traces.
+
+---
+
+## Session 3: December 17–18, 2026 — 4-Layer PCB Routing, DRC & Gerber Export
+**Time Spent:** Started at 11:45 PM - Finished at 3:30 AM
+
+### What I Did
+- Moved all 35 components from the schematic into KiCad's PCB Editor and set up an `85mm × 65mm` board with four copper layers: `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu`. I also added four M3 mounting holes, one at each corner.
+- Set up two net classes to handle the different trace widths: `Power` (`0.8mm`) for the higher-current connections and `Default` (`0.25mm`) for the remaining connections.
+- Used the two inner copper layers for dedicated ground and power planes, with `GND` on `In1.Cu` and `+3V3` on `In2.Cu`. I then routed the remaining signal and power connections across the front and back copper layers until KiCad showed **0 unrouted nets**.
+- Ran the Design Rules Checker (DRC), fixed the remaining issues, and got the board to pass with **0 errors**. After that, I checked the 3D PCB view to make sure the component placement looked right and exported the Gerber files and `Power-Supply-PCB.step` for manufacturing and enclosure design.
+
+### Challenges & Decisions
+- **Choosing a 4-Layer Board:** I decided to use four layers instead of trying to fit everything onto a 2-layer board. There was quite a bit going on around the `MP8859` switching regulator, so having dedicated inner layers for ground and power helped keep the routing more organized and reduced congestion on the outer layers.
+- **USB-C Footprint Clearances:** I also had to check the clearances around the `TYPE-C-31-M-12` connector footprint, especially its internal alignment holes. Since I imported this footprint through the EasyEDA library, I wanted to make sure the dimensions and clearances were suitable for the PCB manufacturing process. I also checked for silkscreen markings overlapping the board edges.
+
+### Next Steps
+- Import `Power-Supply-PCB.step` into **Fusion 360** and start designing the enclosure. I'll need to account for the USB-C input, Pico USB port, 1.3" OLED, rotary encoder, output enable switch, and 4mm banana plug posts. I'll also need to make sure the enclosure leaves enough room for the PCB mounting points and components.
