@@ -40,6 +40,8 @@
 ### Next Steps
 - Move the completed schematic into KiCad's PCB Editor, import all 35 components, configure the 4-layer board stackup, and start arranging and routing the traces.
 
+![Schematic](/images/Draft%201/Schematic.png)
+
 ---
 
 ## Session 3: December 17–18, 2026 — 4-Layer PCB Routing, DRC & Gerber Export
@@ -57,3 +59,29 @@
 
 ### Next Steps
 - Import `Power-Supply-PCB.step` into **Fusion 360** and start designing the enclosure. I'll need to account for the USB-C input, Pico USB port, 1.3" OLED, rotary encoder, output enable switch, and 4mm banana plug posts. I'll also need to make sure the enclosure leaves enough room for the PCB mounting points and components.
+
+![PCB](/images/Draft%201/PCB.png)
+![PCB](/images/Draft%201/PCB-3D.png)
+
+---
+
+## Session 4: December 18, 2026 — Design Review & Power Architecture Revisions
+**Time Spent:** Started at 9:30 PM - Finished at 1:00 AM
+
+
+### What I Did
+- Before moving on to Fusion 360, I decided to take another look at the entire design. During the review, I found several issues in the USB-C input, output enable circuit, and voltage/current sensing sections that needed to be addressed before moving forward.
+- Documented the schematic and BOM changes needed for the next revision:
+
+| Block | What I noticed | What I planned to change |
+| --- | --- | --- |
+| **USB-C PD Input** | The rail was labeled `+20V`, but the `24kΩ` resistor on the `CH224K` requests 12V. The VBUS sense wiring needed a fix too. | Change the request to 15V with a `56kΩ` resistor on the `CH224K`, fix the VBUS sense wiring, and add an input check and eFuse before the main power stage turns on. |
+| **Output Enable** | The switch told the Pico the output was off, but it didn't disconnect the posts. The converter could still put its 5V startup output on the posts. | Add a normally open relay and require both the front switch and a deliberate arm signal from the Pico. |
+| **Voltage & Current** | The `MP8859` was already adjustable and the `INA226` could measure current, but the `OC` pin was unwired. | Add the current-limit network, change the output capacitor bank, and have the `INA226` read voltage at the posts after the relay. |
+
+### Challenges & Decisions
+- **15V in, 20V out:** Request 15V from the USB-C supply and use the buck-boost converter for a **20.00V output setpoint**.
+- **Current at 20V:** With the input limited to about 2.6A at 15V, around 1.7A at 20V is the planning estimate. I'm not keeping the old 3A target at 20V for this revision.
+
+### Next Steps
+- Make the schematic changes in KiCad, review the updated parts list, and run ERC before starting the PCB.

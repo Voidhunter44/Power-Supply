@@ -578,9 +578,9 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "../../../../../Downloads/",
+      "plot": "../gerbers/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "Power-Supply.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
