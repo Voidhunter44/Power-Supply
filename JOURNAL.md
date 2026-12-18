@@ -21,3 +21,15 @@
 ### Next Steps
 - Finish connecting the output shunt (`R5`) and `INA226` sense lines in Block 4, add No-Connect flags to unused Pico pins, and pass KiCad's Electrical Rules Checker (ERC).
 - Assign PCB footprints and begin manual trace routing on a 4-layer PCB.
+
+---
+
+## Session 2: December 17, 2026 — 
+**Time Spent:** Started at 8:45 AM 
+
+### What I Did
+
+
+### Challenges & Decisions
+
+### Next Steps
