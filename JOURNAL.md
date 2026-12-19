@@ -66,7 +66,7 @@
 ---
 
 ## Session 4: December 18, 2026 — Design Review & Power Architecture Revisions
-**Time Spent:** Started at 9:30 PM - Finished at 1:00 AM
+**Time Spent:** Started at 9:30 AM - Finished at 1:00 PM
 
 
 ### What I Did
@@ -85,3 +85,24 @@
 
 ### Next Steps
 - Make the schematic changes in KiCad, review the updated parts list, and run ERC before starting the PCB.
+
+---
+
+
+## Session 5: December 18, 2026 — Revised KiCad Schematic
+**Time Spent:** Started at 2:00 PM - Finished at 6:30 PM
+
+### What I Did
+- Updated the schematic while keeping the Raspberry Pi Pico, front-panel controls, `MP8859`, and `INA226` from the previous revision. I also reworked the USB-C input block. It now requests 15V through a `56kΩ` resistor on the `CH224K`, uses the corrected VBUS sense wiring, and includes a `TPS259470L` eFuse with an input current limit of approximately 2.6A.
+- Redesigned the output enable circuit by adding a normally open relay and a hardware latch that requires an explicit arm signal from the Pico. I also added a `TLV3012BIDBVR` to monitor the 5V auxiliary rail. The latch can reset if that rail is lost or if certain `MP8859` fault alerts are triggered.
+- Added the `MP8859` output current-limit network using `R16` and `C22`. I also revised the output capacitor bank to use two `10µF` capacitors (`C13` and `C14`) alongside a `100µF` bulk capacitor (`C26`).
+- Moved the `INA226` voltage sensing connection to the output posts, after the relay, so the voltage monitor measures the actual voltage being delivered at the terminals.
+- Updated BOM to match the current architecture.
+
+### Challenges & Decisions
+- **Output Enable Logic:** I kept the 5V auxiliary rail monitoring separate from the converter's own ready status. The firmware will need to read back the converter's configuration and status before sending the arm signal.
+- **Finalizing Capacitor Footprints:** I haven't assigned a footprint to `C26` yet because I still need to choose the exact capacitor. Its package and land pattern will depend on the component I select, so I'd rather finalize that before moving on to PCB placement and routing.
+- **USB-C Connector Rating:** While looking at the companies website I realized that the conector was ratehd for 5V / 3A; so I switched it out for `USB4105-GF-A` so it can handle 15V load.
+
+### Next Steps
+- Verify the remaining footprints, including the exact land pattern for `C26`. After that, begin placing components, route the power paths and `INA226` sense traces, and run DRC when the PCB is finished.

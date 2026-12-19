@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "EasyEDA")(type "KiCad")(uri "${KIPRJMOD}/EasyEDA.kicad_sym")(options "")(descr "Original symbols recovered from embedded source; not footprints"))
+  (lib (name "PS_Prototype")(type "KiCad")(uri "${KIPRJMOD}/PS_Prototype.kicad_sym")(options "")(descr "Review candidate input parts"))
+)
