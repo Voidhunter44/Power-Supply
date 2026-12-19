@@ -106,3 +106,30 @@
 
 ### Next Steps
 - Verify the remaining footprints, including the exact land pattern for `C26`. After that, begin placing components, route the power paths and `INA226` sense traces, and run DRC when the PCB is finished.
+
+![PCB](/images/Draft%202/Schematic.png)
+
+---
+
+
+## Session 6: December 18, 2026 — BOM Finalization, PCB Placement & Routing
+**Time Spent:** Started at 6:30 PM - Finished at 11:00 PM
+
+### What I Did
+- Finished placing all 84 footprints on the `85mm × 65mm` PCB. I arranged the USB-C connector along the rear edge, the Pico on the left, the converter stages near the center, and the shunt, INA226, and relay on the right. I kept the user controls along the front edge so they can be connected easily once the board is inside the enclosure.
+- Completed the routing across all four copper layers, with **766 track segments, 132 vias, and 0 unrouted connections**.
+- Finished PCB as a whole
+
+### Challenges & Decisions
+- **Choosing the PCB Stackup:** I decided to stick with four layers instead of trying to fit everything onto a two-layer board. The first inner layer is specifically a solid GND plane, while the second is the power distribution for `+3V3`, `VIN`, and `5V`.
+- **INA226 Footprint:** The original footprint had DRC violations because the pad spacing was too small for my board's clearance rules (`0.15mm` versus the required `0.20mm`). I replaced it with a footprint based on TI's recommended `0.30mm × 1.45mm` land pattern, which passed all seven violations.
+- **USB-C Connector Locating Holes:** Two DRC violations remain around the USB-C connector's locating holes. The holes are `0.194mm` from nearby copper, below the board's `0.25mm` clearance rule. But, their positions match GCT's mechanical drawing, and they are used for plastic connections instead of electrical connections.
+- **PCB Layout Direction:** I kept the revised connector arrangement, with USB-C at the back and the controls at the front, instead of trying to match the original revision. This also allowed me to keep the high-current paths relatively short.
+
+### Next Steps
+- Start designing the enclosure in Fusion 360 around the finalized PCB dimensions and component positions.
+- Do another deep audit of the parts, PCB, and enclosure before submission.
+- Once the board is assembled, begin bench testing the 15V USB-C PD negotiation, protection circuits, and adjustable output under load.
+
+![PCB](/images/Draft%202/PCB-3D.png)
+![PCB](/images/Draft%202/PCB.png)
