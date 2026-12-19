@@ -175,3 +175,21 @@
 
 ### Next Steps
 - Add the voltage and current settings, read the output with the `INA226`, and hook up the knob and front switch in the code.
+
+---
+
+
+## Session 9: December 19, 2026 - Output Controls and Readings
+**Time Spent:** Started at 9:30 AM - Finished at 2:30 PM
+
+### What I Did
+- Added the voltage and current limit settings for the `MP8859`. I made sure the Pico reads the settings back before it lets the output turn on.
+- Added the rotary encoder. I can press it to switch between volts and current limit, then turn it to change the setting. Turning it slowly gives me smaller changes in voltage.
+- Read the voltage at the posts and the current through the shunt with the `INA226`. I put the readings and output state in the Serial Monitor so I could check them before adding the screen.
+
+### Challenges & Decisions
+- **Using the Front Switch:** If the switch is already on at startup, the posts stay off. I have to turn it off and back on. I kept the same rule after a fault so the output can't come back on by itself.
+- **Setting the Current Limit:** I limited the higher current settings at the top end of the voltage range. The input can only supply so much power, so I didn't want the settings to give the impression that I can get the full current at every voltage.
+
+### Next Steps
+- Move the readings onto the OLED and test what happens if the screen stops answering.
