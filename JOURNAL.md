@@ -133,3 +133,43 @@
 
 ![PCB](/images/Draft%202/PCB-3D.png)
 ![PCB](/images/Draft%202/PCB.png)
+
+---
+
+
+## Session 7: December 18–19, 2026 — Fusion 360 Enclosure Design
+**Time Spent:** Started at 8:00 PM - Finished at 2:30 AM
+
+### What I Did
+- Designed a 3D-printed enclosure around the PCB using Fusion 360. I went with a console-style design that has a blackish body, orange front, a steeper screen angle, and a flat front ledge for the controls.
+- Checked the enclosure to the actual PCB layout, which includes the four M3 mounting holes, rotary encoder and its push-button travel, rear USB-C openings, and internal component clearances.
+- Exported the full Fusion assembly as a STEP file with the PCB inside. I also exported separate print files for the base, cover, orange trim, OLED carrier, and a small OLED window gauge.
+
+### Challenges & Decisions
+- **One Knob Instead of Two:** The board uses a single Alps rotary encoder with a built-in push switch. Pressing it will switch between voltage and current-limit adjustment, while turning it will change the selected value. The front toggle switch only disconnects the output posts, allowing the Pico and OLED to remain powered while USB-C is connected.
+- **Choosing the Binding Posts:** I made sure that `Pomona 3760` binding posts are my best option. They support banana plugs, bare wires, and alligator clips, giving me some flexibility when connecting different things.
+- **OLED Mount Is Still Provisional:** I couldn't find an exact mechanical drawing for the HiLetgo display module, so I built the carrier around a generic reference drawing. I'll print the small OLED window gauge first and test it first.
+
+### Next Steps
+- Start writing the firmware, including encoder press-to-switch functionality for voltage and current-limit adjustment, `MP8859` control over I2C, and `INA226` voltage/current readings on the OLED.
+
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| ![Enclosure Without Top](/images/cad/enclosure%20without%20top.png) | ![Front Insert](/images/cad/front%20insert.png) | ![Base](/images/cad/base.png) | ![Filled Enclosure](/images/cad/filled%20enclosure.png) |
+| ![Empty Enclosure](/images/cad/empty%20enclosure.png) | ![Carrier](/images/cad/carrier.png) | ![Cover](/images/cad/cover.png) | ![Gauge](/images/cad/gauge.png) |
+
+
+---
+
+
+## Session 6: December 18-19, 2026 — Firmware
+**Time Spent:** Started at 2:00 AM - Finished at 
+
+### What I Did
+
+
+### Challenges & Decisions
+
+
+### Next Steps
