@@ -163,13 +163,15 @@
 ---
 
 
-## Session 6: December 18-19, 2026 — Firmware
-**Time Spent:** Started at 2:00 AM - Finished at 
+## Session 8: December 19, 2026 - Pico and Regulator Setup
+**Time Spent:** Started at 2:45 AM - Finished at 3:30 AM
 
 ### What I Did
-
+- Set up I2C on the Pico using the pins from the PCB. I started with the `MP8859` and read its chip ID to make sure the Pico was looking at the right part.
+- Added a short message in the Serial Monitor that shows if the regulator is ready, hot, or not answering. I checked those cases in a test without the board plugged in.
 
 ### Challenges & Decisions
-
+- **Keeping the Output Off:** I left the relay off in this version. I wanted to check that the Pico could talk to the regulator without turning on the posts or changing the voltage yet.
 
 ### Next Steps
+- Add the voltage and current settings, read the output with the `INA226`, and hook up the knob and front switch in the code.
