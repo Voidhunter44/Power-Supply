@@ -193,3 +193,29 @@
 
 ### Next Steps
 - Move the readings onto the OLED and test what happens if the screen stops answering.
+
+---
+
+## Session 10: December 19, 2026 - OLED and Firmware Testing
+**Time Spent:** Started at 2:30 PM - Finished at 3:30 PM
+
+### What I Did
+- Added code for `SSD1309` screen. It shows what I set, what the posts are actually reading, and if the output is on or off. I added a marker next to whichever setting the knob is changing.
+- Tested the compiled Pico firmware in an emulator. I checked the knob, the front switch, the ends of the voltage range, and what the code does when the regulator or meter stops answering.
+- Added finalized [BOM](bom.csv) making sure everything is correct.
+- Updated [README.md](README.md) I list out the project details and specs, added AI declaration, added build insturctions, and linked images.
+
+### Challenges & Decisions
+- **Screen Losing Connection:** One missed reply from the OLED used to shut the output off. I changed it to wait for two misses in a row while it's running. The screen still has to answer before the output can turn on.
+- **What the Emulator Can Check:** I could see what the firmware sent to the screen and check when it told the relay to turn off.
+
+### Next Steps
+- Buy, Build and Test
+
+---
+
+## Software Used: 
+- FreeCAD and Fusion (Fusion wasn't working for a bit so I used FreeCAD)
+- Arduino IDE
+- KiCAD
+- VS Code

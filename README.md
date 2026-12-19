@@ -1,10 +1,52 @@
+# Programmable Bench Power Supply
+
+This is a small bench power supply for testing circuits. It runs from a USB-C charger. I can set the voltage and the current limit with one knob, and the screen shows what the circuit is actually getting.
+
+I wanted to learn making schematic and my own PCB in KiCAD. I also wanted to get better at wiring and soldering real parts, and write code.
+
+![Power supply enclosure with the board inside](images/cad/filled%20enclosure.png)
+
+[Rev 1 PCB layout](images/Draft%202/PCB.png) · [Schematic](images/Draft%202/Schematic.png) · [Enclosure with the lid off](images/cad/enclosure%20without%20top.png) · [Build journal](JOURNAL.md)
+
+## Key Specs
+
+- **Input:** A USB-C PD charger and cable that support 15 V at 3 A.
+- **Output:** 1.00 to 20.00 V setpoint. The current limit changes in 50 mA steps, and the code lowers the max current setting at higher voltages.
+- **Controls:** Turn the knob to change the setting. Press it to switch between voltage and current limit. The front switch turns the output posts on or off.
+- **Board:** 85 × 65 mm, four copper layers, with four M3 mounting holes.
+- **Status:** The board and enclosure are designed, and I checked the full code in an emulator. The assembled board still needs testing, specifically I still need to test it at low voltage and current and in actual load.
+
+## Architecture
+
+The `CH224K` asks the USB-C charger for 15 V. The eFuse in it limits current before power goes to `MP8859`, which step the voltage up or down.
+
+The Raspberry Pi Pico sets the voltage and current limit. The `INA226` reads the voltage at the posts and measures current. The OLED shows those readings next to the settings. I used two inner layers on the board so ground has a layer to itself and the power lines have room.
+
+The posts are behind a relay that's open by default. The Pico has to check the settings and show the output, and the front switch has to be on. After startup, I have to turn the switch off and back on before the posts can turn on again.
+
+## How to Build It
+
+### Firmware
+
+1. In the Arduino IDE, add the [Arduino-Pico board package](https://arduino-pico.readthedocs.io/en/latest/install.html) by Earle Philhower. Select **Raspberry Pi Pico** as the board.
+2. Install **U8g2** from Library Manager for the full code with the OLED.
+3. Put `PA1.ino` in a folder named `PA1`. Open it in the app and click **Verify** to compile. Plug the Pico in and upload it. 
+
+### Board and Enclosure
+
+1. Open [the Rev 1 project](pcb/Power-Supply/Revsion%201/Power-Supply.kicad_pro) in KiCad. Use the complete project with its custom libraries if KiCad reports missing parts.
+2. Open the [STEP assembly](cad/step%20files/Power-Supply%20Enclosure.step) to see how things fit. Print the small OLED window gauge before the full cover to make sure everything works.
+3. On first time start, leave the posts without anything and start with the switch off. Check that the display and knob work, then turn on the switch and measure it with a multimeter. Test with small load then higher load.
+
+
+
 # Bill of Materials (BOM)
 
 **Architecture:** Rev 1: Raspberry Pi Pico + CH224K USB-C PD sink + TPS259470L input eFuse + MP8859 buck-boost + INA226 power monitor + relay-switched output.
 
 **Output range:** 1.00–20.00 V setpoint; 15 V / 3 A USB-C PD input. Estimated output current ceilings: ~2.8 A at 12 V, ~2.25 A at 15 V and ~1.7 A at 20 V.
 
-**Estimated total:** **$114.61 USD** ($49.93 board parts + $64.68 off-board hardware).
+**Estimated total:** **$105.86 USD** ($49.93 board parts + $64.68 off-board hardware).
 
 | Subsystem | Part / Component | Specific Model / Value | LCSC / Ref | Qty | Est. Cost | Suggested Vendor |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -84,3 +126,11 @@
 | MCU | Removable Pico headers | Adafruit #5584 short male pins + #5585 matching sockets, two 20-pin rows each | A1 | 1 set each | $2.20 | [Adafruit plugs](https://www.adafruit.com/product/5584) + [Adafruit sockets](https://www.adafruit.com/product/5585) |
 
 Budget around $40–$100 for shipping, tax, the PCB, a charger and the enclosure.
+
+## AI Disclosure
+During this project, I used AI to:
+- Debug KiCad DRC and ERC errors.
+- Research and pick compatible parts.
+- Debug firmware code.
+- Understand PCB and schematic connections.
+- Learn KiCad interface.

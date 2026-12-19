@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <Wire.h>
+#include <U8x8lib.h>
 #include <hardware/gpio.h>
 #include <hardware/watchdog.h>
 
@@ -18,12 +19,16 @@ constexpr int maxI = 60;                   // 50 mA counts
 constexpr int powerBudgetW = 32;
 constexpr uint8_t switchTrip = 1, latchTrip = 2, regTrip = 4;
 
+U8X8_SSD1309_128X64_NONAME0_HW_I2C screen;
+uint8_t screenAddr = 0, oledMisses = 0;
+char previous[8][17] = {};
+
 int setV = 500;                    // hundredths of a volt
 int setI = 2;                      // 50 mA per count
 int appliedV = -1, appliedI = -1;
 int postMillivolts = 0, postMilliamps = 0;
 uint32_t lastReading = 0, changedV = 0, configuredAt = 0;
-uint32_t lastPower = 0, lastPrint = 0, lastProbe = 0;
+uint32_t lastPower = 0, lastScreen = 0, lastProbe = 0;
 uint32_t requestedAt = 0, switchChanged = 0, armTime = 0;
 bool haveReading = false, ramping = false, editingCurrent = false;
 bool configured = false, switchClosed = false, sawOff = false, requested = false;
@@ -80,6 +85,13 @@ void trip(const char *why) {
   requested = false;
   sawOff = false;
   fault = why;
+}
+
+bool oledAnswers(uint8_t address) {
+  Wire.beginTransmission(address);
+  Wire.write(0x00);
+  Wire.write(0xE3);  // SSD1309 NOP; keeps the probe on the hardware bus.
+  return Wire.endTransmission() == 0;
 }
 
 bool readBytes(uint8_t device, uint8_t reg, uint8_t *data, size_t count) {
@@ -257,13 +269,17 @@ bool checkLiveOutput(uint32_t now, bool fresh, uint8_t status) {
 }
 
 void tryArm(uint32_t now, bool fresh, uint8_t status) {
-  if (!Serial) waitText = "OPEN SERIAL";
+  if (!screenAddr) waitText = "CHECK OLED";
   else if (!fresh) waitText = "WAITING METER";
   else if (postMillivolts > 300) waitText = "POSTS NOT LOW";
   else if (!(status & pg) || constantCurrent) waitText = "WAITING REG";
   else if (appliedV != setV || appliedI != min(setI, maxLimit(setV))
            || now - configuredAt < 90 || now - changedV < 100) {
     waitText = "SETTING OUTPUT";
+  } else if (!oledAnswers(screenAddr)) {
+    screenAddr = 0;
+    oledMisses = 0;
+    waitText = "CHECK OLED";
   } else {
     noInterrupts();
     if (!tripBits && !gpio_get(outSwitch) && gpio_get(regAlert)) {
@@ -340,29 +356,58 @@ void updatePower(uint32_t now) {
   if (requested && !armHigh) tryArm(now, fresh, status);
 }
 
-void printStatus(uint32_t now) {
-  if (!Serial) return;
-  Serial.print(editingCurrent ? "I edit:  " : "V edit:  ");
-  Serial.print(setV / 100.0f, 2);
-  Serial.print(" V / ");
-  Serial.print(setI / 20.0f, 2);
-  Serial.print(" A limit  |  ");
+void screenLine(int y, const char *text) {
+  char line[17];
+  snprintf(line, sizeof(line), "%-16.16s", text);
+  if (!strcmp(line, previous[y])) return;
+  screen.drawString(0, y, line);
+  memcpy(previous[y], line, sizeof(line));
+}
+
+void updateScreen(uint32_t now) {
+  if (!screenAddr) {
+    if (oledAnswers(0x3C)) screenAddr = 0x3C;
+    else if (oledAnswers(0x3D)) screenAddr = 0x3D;
+    if (!screenAddr) return;
+    screen.setI2CAddress(screenAddr << 1);
+    screen.setBusClock(100000);
+    screen.begin();
+    screen.setFont(u8x8_font_chroma48medium8_r);
+    screen.setContrast(100);
+    memset(previous, 0, sizeof(previous));
+  } else if (!oledAnswers(screenAddr)) {
+    // A single drop on the display cable should not cut a running test.
+    if (++oledMisses < 2) return;
+    screenAddr = 0;
+    oledMisses = 0;
+    if (requested || armHigh) trip("OLED LOST");
+    return;
+  }
+  oledMisses = 0;
+
+  char text[24];
+  snprintf(text, sizeof(text), "%c SET %2d.%02d V", editingCurrent ? ' ' : '>', setV / 100, setV % 100);
+  screenLine(0, text);
+  snprintf(text, sizeof(text), "%c LIM %2d.%02d A", editingCurrent ? '>' : ' ', setI / 20, setI % 20 * 5);
+  screenLine(1, text);
   if (haveReading && now - lastReading <= 120) {
-    Serial.print(postMillivolts / 1000.0f, 2);
-    Serial.print(" V / ");
-    Serial.print(postMilliamps / 1000.0f, 3);
-    Serial.print(" A  |  ");
+    snprintf(text, sizeof(text), "  V   %2d.%02d V", postMillivolts / 1000, postMillivolts / 10 % 100);
+    screenLine(3, text);
+    int ma = abs(postMilliamps);
+    snprintf(text, sizeof(text), "  I  %c%d.%03d A", postMilliamps < 0 ? '-' : ' ', ma / 1000, ma % 1000);
+    screenLine(4, text);
+  } else {
+    screenLine(3, "  V      -- V");
+    screenLine(4, "  I      -- A");
   }
-  bool on = armHigh && verifiedOn;
-  Serial.print(on ? (constantCurrent ? "OUT ON (CC)" : "OUT ON (CV)") : "OUT OFF");
-  if (fault) {
-    Serial.print("  ");
-    Serial.print(fault);
-  } else if (requested && !on) {
-    Serial.print("  ");
-    Serial.print(waitText);
-  }
-  Serial.println();
+  bool on = verifiedOn && armHigh;
+  screenLine(6, on ? (constantCurrent ? "OUT ON  CC" : "OUT ON  CV") : "OUT OFF");
+  const char *message = "";
+  if (fault) message = fault;
+  else if (requested && !on) message = waitText;
+  else if (!on && !sawOff) message = "TURN SW OFF";
+  else if (!configured) message = waitText;
+  screenLine(7, message);
 }
 
 void setup() {
@@ -383,7 +428,6 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(outSwitch), switchOpened, RISING);
   attachInterrupt(digitalPinToInterrupt(regAlert), alertFell, FALLING);
   attachInterrupt(digitalPinToInterrupt(armLatched), latchFell, FALLING);
-  Serial.begin(115200);
   Wire.setSDA(sda);
   Wire.setSCL(scl);
   Wire.begin();
@@ -396,14 +440,13 @@ void loop() {
   watchdog_update();
   uint32_t now = millis();
   pollInputs(now);
-  if (armHigh && !Serial) trip("SERIAL CLOSED");
   if (now - lastPower >= 20) {
     lastPower = now;
     updatePower(now);
   }
-  if (now - lastPrint >= 250) {
-    lastPrint = now;
-    printStatus(millis());
+  if (now - lastScreen >= 130) {
+    lastScreen = now;
+    updateScreen(millis());
   }
   delay(1);
 }
