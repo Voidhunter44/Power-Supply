@@ -34,11 +34,11 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 
 ### Board and Enclosure
 
-1. Open [the Rev 1 project](pcb/Power-Supply/Revsion%201/Power-Supply.kicad_pro) in KiCad. Use the complete project with its custom libraries if KiCad reports missing parts.
+1. Open [the Rev 1 project](pcb/Power-Supply/Revision%201/Power-Supply.kicad_pro) in KiCad. Use the complete project with its custom libraries if KiCad reports missing parts.
 2. Open the [STEP assembly](cad/step%20files/Power-Supply%20Enclosure.step) to see how things fit. Print the small OLED window gauge before the full cover to make sure everything works.
 3. On first time start, leave the posts without anything and start with the switch off. Check that the display and knob work, then turn on the switch and measure it with a multimeter. Test with small load then higher load.
 
-## Off-Board Parts Wiring Instuction Table
+## Off-Board Parts Wiring Instruction Table
 
 | PCB connector | Pin / terminal | Wire color / gauge | Off-board component | Destination pin |
 | --- | --- | --- | --- | --- |
