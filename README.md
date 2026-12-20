@@ -38,6 +38,21 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 2. Open the [STEP assembly](cad/step%20files/Power-Supply%20Enclosure.step) to see how things fit. Print the small OLED window gauge before the full cover to make sure everything works.
 3. On first time start, leave the posts without anything and start with the switch off. Check that the display and knob work, then turn on the switch and measure it with a multimeter. Test with small load then higher load.
 
+## Off-Board Parts Wiring Instuction Table
+
+| PCB connector | Pin / terminal | Wire color / gauge | Off-board component | Destination pin |
+| --- | --- | --- | --- | --- |
+| J1 (OLED header) | 1 · GND | Adafruit #266 jumper; any color | HiLetgo SSD1309 OLED | 1 · GND |
+| J1 (OLED header) | 2 · 3.3 V | Adafruit #266 jumper; any color | HiLetgo SSD1309 OLED | 2 · VDD |
+| J1 (OLED header) | 3 · SCL | Adafruit #266 jumper; any color | HiLetgo SSD1309 OLED | 3 · SCL |
+| J1 (OLED header) | 4 · SDA | Adafruit #266 jumper; any color | HiLetgo SSD1309 OLED | 4 · SDA |
+| J3 (enable header) | 1 · GND | Adafruit #1003 pigtail, 24 AWG | C&K 7101SYZBE toggle | Lug 2 · COM |
+| J3 (enable header) | 2 · Enable signal | Adafruit #1003 pigtail, 24 AWG | C&K 7101SYZBE toggle | Lug 1 · Throw; leave lug 3 unused |
+| J2 (output screw terminal) | 1 · OUT+ | Red suggested; wire rated for the load | Red Pomona 3760-2 binding post | Rear solder turret · positive |
+| J2 (output screw terminal) | 2 · GND | Black suggested; wire rated for the load | Black Pomona 3760-0 binding post | Rear solder turret · return |
+| USB1 (USB-C input) | USB-C receptacle | No internal wiring | USB-C PD charger | Plug the cable into USB1 |
+| SW1 (encoder) | Encoder shaft | No wiring | Adafruit #5527 knob | Fit onto the shaft and tighten the set screw |
+
 
 
 # Bill of Materials (BOM)
