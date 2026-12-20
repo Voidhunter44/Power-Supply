@@ -133,3 +133,7 @@ During this project, I used AI to:
 - Debug firmware code.
 - Understand PCB and schematic connections.
 - Learn KiCad interface.
+
+## License
+
+[MIT](LICENSE) — Enjoy!
