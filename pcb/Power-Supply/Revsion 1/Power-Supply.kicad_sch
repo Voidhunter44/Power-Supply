@@ -16020,7 +16020,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
+		(property "Footprint" "Qualified:TI_DGS0010A_VSSOP-10_P0.5mm"
 			(at 93.98 144.78 0)
 			(hide yes)
 			(show_name no)

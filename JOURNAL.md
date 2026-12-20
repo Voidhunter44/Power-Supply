@@ -1,7 +1,7 @@
 # Project Journal: Programmable Bench Power Supply
 
 ## Session 1: December 17, 2026 — Project Planning, KiCad Setup & Full Schematic
-**Time Spent:** Started at 12:30 AM - Finished at 6:30 PM
+**Time Spent:** Started at 12:30 PM - Finished at 6:30 PM
 
 ### What I Did
 - Set up the repository structure (`/pcb`, `/cad`, `/firmware`, `/images`).
@@ -21,6 +21,14 @@
 ### Next Steps
 - Finish connecting the output shunt (`R5`) and `INA226` sense lines in Block 4, add No-Connect flags to unused Pico pins, and pass KiCad's Electrical Rules Checker (ERC).
 - Assign PCB footprints and begin manual trace routing on a 4-layer PCB.
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| ![pic0](/images/miscellaneous/image.png) | ![pic1](/images/kicad/installation/pic1.png) | ![pic2](/images/kicad/installation/pic2.png) | ![pic3](/images/kicad/installation/pic3.png) |
+| ![pic4](/images/kicad/installation/pic4.png) | ![pic5](/images/kicad/installation/pic1.png) | ![pic7](/images/kicad/schematic/pic7.png) | ![pic8](/images/kicad/schematic/pic8.png) |
+| ![pic9](/images/kicad/schematic/pic9.png) | ![pic10](/images/kicad/schematic/pic10.png) | ![pic11](/images/kicad/schematic/pic11.png) | ![pic12](/images/kicad/schematic/pic12.png) 
+
+
 
 ---
 
@@ -42,6 +50,12 @@
 
 ![Schematic](/images/Draft%201/Schematic.png)
 
+
+| ![pic14](/images/kicad/schematic/erc/pic14.png) | ![pic15](/images/kicad/schematic/erc/pic15.png) |
+| :---: | :---: |
+
+*Above are KiCad ERC report errors and warnings [exported from KiCAD].*
+
 ---
 
 ## Session 3: December 17–18, 2026 — 4-Layer PCB Routing, DRC & Gerber Export
@@ -60,13 +74,25 @@
 ### Next Steps
 - Import `Power-Supply-PCB.step` into **Fusion 360** and start designing the enclosure. I'll need to account for the USB-C input, Pico USB port, 1.3" OLED, rotary encoder, output enable switch, and 4mm banana plug posts. I'll also need to make sure the enclosure leaves enough room for the PCB mounting points and components.
 
-![PCB](/images/Draft%201/PCB.png)
-![PCB](/images/Draft%201/PCB-3D.png)
+|![PCB](/images/Draft%201/PCB.png) | ![PCB](/images/Draft%201/PCB-3D.png) |
+| :---: | :---: |
+
+*Above are the final design pictures of the PCB *
+
+
+| ![pic16](/images/kicad/pcb/pic16.png) | ![pic17](/images/kicad/pcb/pic17.png) | ![pic18](/images/kicad/pcb/pic18.png) | ![pic19](/images/kicad/pcb/pic19.png) |
+| :---: | :---: | :---: | :---: |
+| ![pic20](/images/kicad/pcb/pic20.png) | ![pic21](/images/kicad/pcb/pic21.png) | ![pic22](/images/kicad/pcb/pic22.png) | ![pic23](/images/kicad/pcb/pic23.png) |
+| ![pic24](/images/kicad/pcb/pic24.png) | ![pic25](/images/kicad/pcb/pic25.png) | ![pic26](/images/kicad/pcb/pic26.png) | ![pic27](/images/kicad/pcb/pic27.png) |
+| ![pic28](/images/kicad/pcb/pic28.png) | ![pic29](/images/kicad/pcb/pic29.png) | ![pic30](/images/kicad/pcb/pic30.png) | ![pic31](/images/kicad/pcb/pic31.png) | | | |
+
+*Above are the picture of process of designing the PCB *
+
 
 ---
 
 ## Session 4: December 18, 2026 — Design Review & Power Architecture Revisions
-**Time Spent:** Started at 9:30 AM - Finished at 1:00 PM
+**Time Spent:** Started at 9:30 AM - Finished at 12:00 PM
 
 
 ### What I Did
@@ -85,6 +111,10 @@
 
 ### Next Steps
 - Make the schematic changes in KiCad, review the updated parts list, and run ERC before starting the PCB.
+
+```
+*No Images because this was a documenting phase which included listing out what I needed to change and implement to fix the issues*
+```
 
 ---
 
@@ -109,6 +139,8 @@
 
 ![PCB](/images/Draft%202/Schematic.png)
 
+*Above is the picture of final redesigned Schematic *
+
 ---
 
 
@@ -131,14 +163,16 @@
 - Do another deep audit of the parts, PCB, and enclosure before submission.
 - Once the board is assembled, begin bench testing the 15V USB-C PD negotiation, protection circuits, and adjustable output under load.
 
-![PCB](/images/Draft%202/PCB-3D.png)
-![PCB](/images/Draft%202/PCB.png)
+| ![PCB](/images/Draft%202/PCB-3D.png) | ![PCB](/images/Draft%202/PCB.png) |
+| :--: | :--: |
+
+*Above are the picture of final redesigned PCB *
 
 ---
 
 
 ## Session 7: December 18–19, 2026 — Fusion 360 Enclosure Design
-**Time Spent:** Started at 8:00 PM - Finished at 2:30 AM
+**Time Spent:** Started at 11:00 PM - Finished at 2:30 AM
 
 ### What I Did
 - Designed a 3D-printed enclosure around the PCB using Fusion 360. I went with a console-style design that has a blackish body, orange front, a steeper screen angle, and a flat front ledge for the controls.
@@ -159,6 +193,7 @@
 | ![Enclosure Without Top](/images/cad/enclosure%20without%20top.png) | ![Front Insert](/images/cad/front%20insert.png) | ![Base](/images/cad/base.png) | ![Filled Enclosure](/images/cad/filled%20enclosure.png) |
 | ![Empty Enclosure](/images/cad/empty%20enclosure.png) | ![Carrier](/images/cad/carrier.png) | ![Cover](/images/cad/cover.png) | ![Gauge](/images/cad/gauge.png) |
 
+*Above are the picture of final CADed parts *
 
 ---
 
@@ -175,6 +210,8 @@
 
 ### Next Steps
 - Add the voltage and current settings, read the output with the `INA226`, and hook up the knob and front switch in the code.
+
+![pic18](/images/code/code_part1.png)
 
 ---
 
@@ -193,6 +230,9 @@
 
 ### Next Steps
 - Move the readings onto the OLED and test what happens if the screen stops answering.
+
+![code_part1](images/code/code_part1.png) | ![code_part2(0)](images/code/code_part2(0).png) | ![code_part2(1)](images/code/code_part2(1).png) | ![code_part2(2)](images/code/code_part2(2).png) |
+| :--: | :--: | :--: | :--: |
 
 ---
 
@@ -219,3 +259,7 @@
 - Arduino IDE
 - KiCAD
 - VS Code
+
+```
+Quick Note: Additional definitions and specific (technical) terms were pulled from Google.
+```

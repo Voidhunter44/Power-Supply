@@ -44,9 +44,8 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 
 **Architecture:** Rev 1: Raspberry Pi Pico + CH224K USB-C PD sink + TPS259470L input eFuse + MP8859 buck-boost + INA226 power monitor + relay-switched output.
 
-**Output range:** 1.00–20.00 V setpoint; 15 V / 3 A USB-C PD input. Estimated output current ceilings: ~2.8 A at 12 V, ~2.25 A at 15 V and ~1.7 A at 20 V.
-
-**Estimated total:** **$105.86 USD** ($49.93 board parts + $64.68 off-board hardware).
+**Output range:** 1.00-20.00 V setpoint; 15 V / 3 A USB-C PD input required. Estimated firmware current-limit caps: 2.65 A at 12 V, 2.10 A at 15 V, 1.60 A at 20 V.
+**Estimated total:** **$105.86 USD** ($49.93 board + $55.93 off-board).
 
 | Subsystem | Part / Component | Specific Model / Value | LCSC / Ref | Qty | Est. Cost | Suggested Vendor |
 | --- | --- | --- | --- | ---: | ---: | --- |
