@@ -38,7 +38,7 @@ Board parts,Buck-boost stage,Converter output ceramics,"TDK C3225X7R1H106K250AC;
 Board parts,Buck-boost stage,Converter output bulk cap,"Panasonic EEU-FR1V101; 100 µF, 35 V, radial Ø8 mm / 3.50 mm pitch",C26,1,$0.71,DigiKey,https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1V101/9921024
 Board parts,Buck-boost stage,Converter OC set resistor,"Yageo RC0603FR-0721K5L; 21.5 kΩ, 0603",R16,1,$0.10,DigiKey,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0721K5L/727050
 Board parts,Buck-boost stage,Converter OC filter capacitor,"Samsung CL10B223KB8NNNC; 22 nF, 50 V X7R, 0603",C22 / C21122,1,$0.10,DigiKey,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10B223KB8NNNC/3886762
-Board parts,Current and voltage sensing,Digital current/voltage monitor,TI INA226AIDGSR; DGS MSOP-10,U4 / C49851,1,$0.67,LCSC,https://www.lcsc.com/product-image/C49851.html
+Board parts,Current and voltage sensing,Digital current/voltage monitor,TI INA226AIDGSR; DGS VSSOP-10,U4 / C49851,1,$0.67,LCSC,https://www.lcsc.com/product-image/C49851.html
 Board parts,Current and voltage sensing,Kelvin shunt resistor,"Vishay WSLP2512R0100FEA; 10 mΩ, ±1%, 2512",R5 / C241862,1,$0.71,LCSC,https://www.lcsc.com/product-image/C241862.html
 Board parts,Current and voltage sensing,INA226 bypass capacitor,"TDK C1608X7R1H104K080AA; 100 nF X7R, ≥16 V, 0603",C16 / C72453,1,$0.10,DigiKey via TrustedParts,https://www.trustedparts.com/en/part/tdk/C1608X7R1H104K080AA
 Board parts,Microcontroller and UI,Raspberry Pi Pico (RP2040),Raspberry Pi SC0915; SC0915,A1,1,$4.00,TME,https://www.tme.com/us/en-us/details/sc0915/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico/

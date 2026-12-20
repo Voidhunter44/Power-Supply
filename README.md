@@ -103,7 +103,7 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 | Buck-boost stage | Converter output bulk cap | Panasonic `EEU-FR1V101`; 100 µF, 35 V, radial Ø8 mm / 3.50 mm pitch | C26 | 1 | $0.71 | [DigiKey](https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FR1V101/9921024) |
 | Buck-boost stage | Converter OC set resistor | Yageo `RC0603FR-0721K5L`; 21.5 kΩ, 0603 | R16 | 1 | $0.10 | [DigiKey](https://www.digikey.com/en/products/detail/yageo/RC0603FR-0721K5L/727050) |
 | Buck-boost stage | Converter OC filter capacitor | Samsung `CL10B223KB8NNNC`; 22 nF, 50 V X7R, 0603 | C22 / `C21122` | 1 | $0.10 | [DigiKey](https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10B223KB8NNNC/3886762) |
-| Current and voltage sensing | Digital current/voltage monitor | TI `INA226AIDGSR`; DGS MSOP-10 | U4 / `C49851` | 1 | $0.67 | [LCSC](https://www.lcsc.com/product-image/C49851.html) |
+| Current and voltage sensing | Digital current/voltage monitor | TI `INA226AIDGSR`; DGS VSSOP-10 | U4 / `C49851` | 1 | $0.67 | [LCSC](https://www.lcsc.com/product-image/C49851.html) |
 | Current and voltage sensing | Kelvin shunt resistor | Vishay `WSLP2512R0100FEA`; 10 mΩ, ±1%, 2512 | R5 / `C241862` | 1 | $0.71 | [LCSC](https://www.lcsc.com/product-image/C241862.html) |
 | Current and voltage sensing | INA226 bypass capacitor | TDK `C1608X7R1H104K080AA`; 100 nF X7R, ≥16 V, 0603 | C16 / `C72453` | 1 | $0.10 | [DigiKey via TrustedParts](https://www.trustedparts.com/en/part/tdk/C1608X7R1H104K080AA) |
 | Microcontroller and UI | Raspberry Pi Pico (RP2040) | Raspberry Pi `SC0915`; SC0915 | A1 | 1 | $4.00 | [TME](https://www.tme.com/us/en-us/details/sc0915/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico/) |
@@ -133,13 +133,11 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 
 | Subsystem | Part / Component | Specific Model / Value | LCSC / Ref | Qty | Est. Cost | Suggested Vendor |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| UI | 2.42-inch green OLED + header and leads | HiLetgo SSD1309, 128×64, native 4-pin I²C (GND / VDD / SCL / SDA), 3.3 V; Samtec `TSW-104-07-G-S` 2.54 mm male header and Adafruit #266 female–female leads | J1 | 1 display + 1 header + 1 lead pack | $21.91 | [Xpart](https://xpart.org/product/hiletgo-2-42-ssd1309-128x64-color-green-oled-display-module-2-42-inch-oled-lcd-display-module-iic-i2c-4-pin/) + [DigiKey header](https://www.digikey.com/en/products/detail/samtec-inc/TSW-104-07-G-S/1101323) + [DigiKey leads](https://www.digikey.com/en/products/detail/adafruit-industries-llc/266/5629427) |
+| UI | 2.42-inch green OLED + header and leads | HiLetgo SSD1309, 128×64, native 4-pin I²C (GND / VDD / SCL / SDA), 3.3 V; Samtec `TSW-104-07-G-S` 2.54 mm male header for the OLED end of the cable (separate from the PCB-mounted J1 header) and Adafruit #266 female–female leads | Mates with J1 | 1 display + 1 header + 1 lead pack | $21.91 | [Xpart](https://xpart.org/product/hiletgo-2-42-ssd1309-128x64-color-green-oled-display-module-2-42-inch-oled-lcd-display-module-iic-i2c-4-pin/) + [DigiKey header](https://www.digikey.com/en/products/detail/samtec-inc/TSW-104-07-G-S/1101323) + [DigiKey leads](https://www.digikey.com/en/products/detail/adafruit-industries-llc/266/5629427) |
 | UI | Output-enable panel switch and harness | C&K 7101SYZBE maintained toggle; Adafruit #1003 2.54 mm two-pin pigtail | J3 | 1 switch + 1 pack of 4 | $14.29 | [DigiKey](https://www.digikey.com/en/products/detail/littelfuse-c-k/7101SYZBE/13113) + [Adafruit](https://www.adafruit.com/product/1003) |
 | UI | Encoder knob | Adafruit #5527 black aluminum, Ø20 mm, 6 mm bore with set screw | SW1 | 1 | $2.95 | [Adafruit](https://www.adafruit.com/product/5527) |
 | Output | Red/black 4 mm binding posts | Pomona 3760-2 red + 3760-0 black, 15 A each | J2 | 1 pair | $14.58 | [DigiKey red](https://www.digikey.com/en/products/detail/pomona-electronics/3760-2/1762504) + [Newark black](https://www.newark.com/pomona/3760-0/binding-post-turret-15a-black/dp/89F356) |
 | MCU | Removable Pico headers | Adafruit #5584 short male pins + #5585 matching sockets, two 20-pin rows each | A1 | 1 set each | $2.20 | [Adafruit plugs](https://www.adafruit.com/product/5584) + [Adafruit sockets](https://www.adafruit.com/product/5585) |
-
-Budget around $40–$100 for shipping, tax, the PCB, a charger and the enclosure.
 
 ## AI Disclosure
 During this project, I used AI to:

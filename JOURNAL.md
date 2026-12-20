@@ -112,9 +112,13 @@
 ### Next Steps
 - Make the schematic changes in KiCad, review the updated parts list, and run ERC before starting the PCB.
 
-```
-*No Images because this was a documenting phase which included listing out what I needed to change and implement to fix the issues*
-```
+![Schematic](/images/kicad/schematic/pic34.jpg)
+
+*Above is the picture of one of the parts that was being reviewed *
+
+![Notes Draft](/images/kicad/schematic/pic35.png)
+
+*Above is the picture of the draft of the notes that are written in here *
 
 ---
 
@@ -251,6 +255,14 @@
 
 ### Next Steps
 - Buy, Build and Test
+
+![code](/images/code/code_part3.png)
+
+*Above is the picture of the updated code *
+
+![csv](/images/miscellaneous/csv.png)
+
+*Above is the picture of the updated bom.csv *
 
 ---
 
