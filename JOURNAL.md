@@ -267,7 +267,7 @@
 
 ---
 
-## Session 10: December 19, 2026 - Pricing
+## Session 11: December 19, 2026 - Pricing
 **Time Spent:** An Hour Spread Throughout Multiple Days
 
 ### What I Did
@@ -277,6 +277,9 @@
 
 ### Challenges & Decisions
 - **Communication:** PCBWay took a few emails back and forth to pin down exactly what the quote covered (assembly, through-hole parts, the Pico headers, import duty). Some vendors don't show shipping until checkout, so those rows are estimates from their shipping pages.
+
+### Next Steps
+- Buy, Build and Test
 
 
 | ![code](/images/bom/01.png) | ![code](/images/bom/02.png) | ![code](/images/bom/03.png) | ![code](/images/bom/04.png) |
