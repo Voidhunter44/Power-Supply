@@ -14,7 +14,7 @@ I wanted to learn making schematic and my own PCB in KiCAD. I also wanted to get
 - **Output:** 1.00 to 20.00 V setpoint. The current limit changes in 50 mA steps, and the code lowers the max current setting at higher voltages.
 - **Controls:** Turn the knob to change the setting. Press it to switch between voltage and current limit. The front switch turns the output posts on or off.
 - **Board:** 85 × 65 mm, four copper layers, with four M3 mounting holes.
-- **Status:** The board and enclosure are designed, and I checked the full code in an emulator. The assembled board still needs testing, specifically I still need to test it at low voltage and current and in actual load.
+- **Status:** The board and enclosure are designed, and I checked the full code in an emulator. Once built, the board still needs testing, specifically at low voltage and current and under load.
 
 ## Architecture
 
