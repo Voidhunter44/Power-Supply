@@ -6,7 +6,11 @@ I wanted to learn making schematic and my own PCB in KiCAD. I also wanted to get
 
 ![Power supply enclosure with the board inside](images/cad/filled%20enclosure.png)
 
-[Rev 1 PCB layout](images/Draft%202/PCB.png) · [Schematic](images/Draft%202/Schematic.png) · [Enclosure with the lid off](images/cad/enclosure%20without%20top.png) · [Build journal](JOURNAL.md)
+![Rev 1 PCB layout](images/Draft%202/PCB.png)
+![Schematic](images/Draft%202/Schematic.png)
+![Enclosure with the lid off](images/cad/enclosure%20without%20top.png)
+
+[Build journal](JOURNAL.md)
 
 ## Key Specs
 
@@ -60,7 +64,7 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 **Architecture:** Rev 1: Raspberry Pi Pico + CH224K USB-C PD sink + TPS259470L input eFuse + MP8859 buck-boost + INA226 power monitor + relay-switched output.
 
 **Output range:** 1.00-20.00 V setpoint; 15 V / 3 A USB-C PD input required. Estimated firmware current-limit caps: 2.65 A at 12 V, 2.10 A at 15 V, 1.60 A at 20 V.
-**Estimated total:** **$551.75 USD**.
+**Estimated total:** **$577.74 USD**.
 
 | Subsystem | Part / Component | Specific Model / Value | LCSC / Ref | Qty | Est. Cost | Suggested Vendor |
 | --- | --- | --- | --- | ---: | ---: | --- |
@@ -153,7 +157,7 @@ The posts are behind a relay that's open by default. The Pico has to check the s
 | Hardware | Hex nuts | M3, 5.5 mm across flats, 18-8 stainless | PCB and cover | 10 | $0.70 | [Bolt Depot](https://boltdepot.com/Product-Details?product=4773) |
 | Hardware | OLED carrier screws | M2 x 5 mm self-tapping (200 pack; 4 used) | OLED carrier | 1 pack | $8.99 | [IMSCREWS](https://www.imscrews.com/products/imscrews-200-pcs-m2-x-5mm-black-self-tapping-screws-304-stainless-steel-phillips-pan-washer-head-natural-black-no-peeling-type-a-point-for-metal-wood-plastic) |
 | Hardware | Front insert adhesive | 3M 467MP thin double-sided transfer tape, 1/2 in x 15 ft | Front insert | 1 | $10.39 | [DigiKey](https://www.digikey.com/en/products/detail/3m-tc/467MP-0-5-5/2649273) |
-| Power input | USB-C PD charger | Owned 45W USB-C PD charger (15 V at 3 A); price reference Anker Nano 45W with cable | USB1 | 1 | $0 | [(already own)](https://www.anker.com/products/a2692-45w-usb-c-fast-charger) |
+| Power input | USB-C PD charger | Owned 45W USB-C PD charger (15 V at 3 A); price reference Anker Nano 45W with cable | USB1 | 1 | $25.99 | [(already own)](https://www.anker.com/products/a2692-45w-usb-c-fast-charger) |
 | Power input | USB-C cable | Owned USB-C to USB-C cable, 3 A or better; comes with the referenced charger | USB1 | 1 | incl. with charger | Anker (already own) |
 | Off-board orders | Non-PCBWay shipping and fees | Estimate: DigiKey $4.99 + Newark $9.99 (listed rates); Adafruit $9, SparkFun $9, Xpart $10, Bolt Depot $8 (estimates); IMSCREWS $0 (estimate) |  | 1 | $50.98 | Various |
 

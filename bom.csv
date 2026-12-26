@@ -83,7 +83,7 @@ Enclosure,Hardware,Cover screws,"M3 x 25 mm button head, 18-8 stainless",Cover,6
 Enclosure,Hardware,Hex nuts,"M3, 5.5 mm across flats, 18-8 stainless",PCB and cover,10,$0.70,Bolt Depot,https://boltdepot.com/Product-Details?product=4773
 Enclosure,Hardware,OLED carrier screws,M2 x 5 mm self-tapping (200 pack; 4 used),OLED carrier,1 pack,$8.99,IMSCREWS,https://www.imscrews.com/products/imscrews-200-pcs-m2-x-5mm-black-self-tapping-screws-304-stainless-steel-phillips-pan-washer-head-natural-black-no-peeling-type-a-point-for-metal-wood-plastic
 Enclosure,Hardware,Front insert adhesive,"3M 467MP thin double-sided transfer tape, 1/2 in x 15 ft",Front insert,1,$10.39,DigiKey,https://www.digikey.com/en/products/detail/3m-tc/467MP-0-5-5/2649273
-Off-board hardware,Power input,USB-C PD charger,Owned 45W USB-C PD charger (15 V at 3 A); price reference Anker Nano 45W with cable,USB1,1,$0, (already own),https://www.anker.com/products/a2692-45w-usb-c-fast-charger
+Off-board hardware,Power input,USB-C PD charger,Owned 45W USB-C PD charger (15 V at 3 A); price reference Anker Nano 45W with cable,USB1,1,$25.99, (already own),https://www.anker.com/products/a2692-45w-usb-c-fast-charger
 Off-board hardware,Power input,USB-C cable,"Owned USB-C to USB-C cable, 3 A or better; comes with the referenced charger",USB1,1,incl. with charger, (already own),
 Shipping,Off-board orders,Non-PCBWay shipping and fees,"Estimate: DigiKey $4.99 + Newark $9.99 (listed rates); Adafruit $9, SparkFun $9, Xpart $10, Bolt Depot $8 (estimates); IMSCREWS $0 (estimate)",,1,$50.98,Various,
-Total,,Total including shipping,Estimate before tax; Pico headers included in PCBWay quote (kit part number pending),,,$551.75,,
+Total,,Total including shipping,Estimate before tax; Pico headers included in PCBWay quote (kit part number pending),,,$577.74,,
