@@ -4,29 +4,29 @@
 **Time Spent:** Started at 12:30 PM - Finished at 6:30 PM
 
 ### What I Did
-- Set up the repository structure (`/pcb`, `/cad`, `/firmware`, `/images`).
-- Defined project specs: **1.0V–20.5V adjustable output** (up to 3A), powered via a **20V USB-C PD** input.
-- Installed **KiCad 10** and configured the **impartGUI** plugin (`KICAD_3RD_PARTY` + `EasyEDA` symbol/footprint libraries) to import LCSC components.
-- Placed and wired the four main schematic blocks:
-  1. **USB-C PD Input:** 16-pin USB-C receptacle (`TYPE-C-31-M-12`) + `CH224K` PD sink controller configured with a `24kΩ` resistor to negotiate 20V.
-  2. **5V Logic Rail:** `AP63205WU` step-down buck converter (`20V -> 5V`) feeding the Raspberry Pi Pico's `VSYS` pin through an `SS14` Schottky protection diode.
-  3. **Control & UI:** Raspberry Pi Pico (`RP2040`), `4.7kΩ` I2C pull-up resistors, 4-pin header for a `1.3" OLED`, `EC11` rotary encoder with push switch, and an output enable toggle switch.
-  4. **Programmable Buck-Boost & Sensing:** `MP8859GQ-0000-Z` I2C buck-boost converter + `INA226AIDGSR` voltage/current monitor with a `10mΩ` shunt resistor and `SS34` output flyback diode.
+- Set up the repo folders (`/pcb`, `/cad`, `/firmware`, `/images`).
+- Figured out the main specs: **1.0V–20.5V adjustable output** (up to 3A), running off a **20V USB-C PD** input.
+- Installed **KiCad 10** and got the **impartGUI** plugin (`KICAD_3RD_PARTY` + `EasyEDA` symbol/footprint libraries) working so I could pull in LCSC parts.
+- Placed and wired the four main parts of the schematic:
+  1. **USB-C PD Input:** 16-pin USB-C receptacle (`TYPE-C-31-M-12`) + `CH224K` PD sink controller with a `24kΩ` resistor to ask for 20V.
+  2. **5V Logic Rail:** `AP63205WU` buck converter (`20V -> 5V`) feeding the Raspberry Pi Pico's `VSYS` pin through an `SS14` Schottky diode.
+  3. **Control & UI:** Raspberry Pi Pico (`RP2040`), `4.7kΩ` I2C pull-up resistors, 4-pin header for a `1.3" OLED`, `EC11` rotary encoder with a push switch, and an output enable toggle switch.
+  4. **Programmable Buck-Boost & Sensing:** `MP8859GQ-0000-Z` I2C buck-boost converter + `INA226AIDGSR` voltage/current monitor with a `10mΩ` shunt resistor and `SS34` output diode.
 
 ### Challenges & Decisions
-- **Switched MCU to Raspberry Pi Pico:** Chose a Raspberry Pi Pico module instead of a  RP2040 QFN chip to make hand-soldering much easier and avoid external crystal/flash routing.
-- **Switched Buck-Boost IC (`TPS55288` -> `MP8859GQ-0000-Z`):** Realized the `TPS55288` required external high-side/low-side MOSFETs, so I swapped to the `MP8859GQ-0000-Z` which combines all four power MOSFETs internally and adjusts from 1.0V to 20.47V in 10mV steps over I2C.
-- **Added Reverse-Power Protection:** Placed an `SS14` Schottky diode between the 5V buck output and Pico `VSYS` so plugging a USB cable into the Pico for programming won't back-feed power into the regulator.
+- **Switched MCU to Raspberry Pi Pico:** Decided to use a full Raspberry Pi Pico board instead of a bare RP2040 QFN chip so it's way easier to hand-solder and I don't have to route the crystal and flash chip myself.
+- **Switched Buck-Boost IC (`TPS55288` -> `MP8859GQ-0000-Z`):** Saw that the `TPS55288` needed external high-side and low-side MOSFETs, so I swapped to the `MP8859GQ-0000-Z` since it has all four MOSFETs built in and adjusts from 1.0V to 20.47V in 10mV steps over I2C.
+- **Added Reverse-Power Protection:** Put an `SS14` Schottky diode between the 5V buck output and Pico `VSYS` so plugging a USB cable into the Pico to flash code won't send power backward into the regulator.
 
 ### Next Steps
-- Finish connecting the output shunt (`R5`) and `INA226` sense lines in Block 4, add No-Connect flags to unused Pico pins, and pass KiCad's Electrical Rules Checker (ERC).
-- Assign PCB footprints and begin manual trace routing on a 4-layer PCB.
+- Finish wiring the output shunt (`R5`) and `INA226` sense lines in Block 4, put No-Connect flags on unused Pico pins, and pass KiCad's ERC.
+- Assign PCB footprints and start routing traces manually on a 4-layer PCB.
 
 | | | | |
 | :---: | :---: | :---: | :---: |
 | ![pic0](/images/miscellaneous/image.png) | ![pic1](/images/kicad/installation/pic1.png) | ![pic2](/images/kicad/installation/pic2.png) | ![pic3](/images/kicad/installation/pic3.png) |
 | ![pic4](/images/kicad/installation/pic4.png) | ![pic5](/images/kicad/installation/pic1.png) | ![pic7](/images/kicad/schematic/pic7.png) | ![pic8](/images/kicad/schematic/pic8.png) |
-| ![pic9](/images/kicad/schematic/pic9.png) | ![pic10](/images/kicad/schematic/pic10.png) | ![pic11](/images/kicad/schematic/pic11.png) | ![pic12](/images/kicad/schematic/pic12.png) 
+| ![pic9](/images/kicad/schematic/pic9.png) | ![pic10](/images/kicad/schematic/pic10.png) | ![pic11](/images/kicad/schematic/pic11.png) | ![pic12](/images/kicad/schematic/pic12.png) | 
 
 
 
@@ -36,17 +36,17 @@
 **Time Spent:** Started at 8:30 PM - Finished at 11:30 PM
 
 ### What I Did
-- Finished wiring the output stage of the `MP8859GQ-0000-Z`, including the `10mΩ` current shunt resistor (`R5`), `INA226AIDGSR` voltage/current monitor, and `SS34` output diode.
-- Added `PWR_FLAG` symbols to the `+20V` and `VSYS_5V` nets so KiCad could properly recognize the incoming power connections. I also added No-Connect flags to the unused Raspberry Pi Pico GPIO pins.
-- Ran KiCad's Electrical Rules Checker (ERC) and worked through the remaining errors, mainly involving net label connections and power pins. After fixing them, the schematic passed with **0 errors**.
-- Assigned footprints to all 35 components, including `0805`, `1206`, and `2512` SMD packages, SMA/SMB diodes, the EC11 rotary encoder, screw terminals, and pin headers.
+- Finished wiring the output side of the `MP8859GQ-0000-Z`, including the `10mΩ` current shunt resistor (`R5`), `INA226AIDGSR` voltage/current monitor, and `SS34` output diode.
+- Added `PWR_FLAG` symbols to the `+20V` and `VSYS_5V` nets so KiCad stopped complaining about power inputs, and threw No-Connect flags on the unused Pico GPIO pins.
+- Ran KiCad's ERC and fixed the errors I got, mostly around net label connections and power pins, until it passed with **0 errors**.
+- Assigned footprints to all 35 parts, including `0805`, `1206`, and `2512` SMD packages, SMA/SMB diodes, the EC11 rotary encoder, screw terminals, and pin headers.
 
 ### Challenges & Decisions
-- **Pico `AGND` vs. `GND` Conflict:** I ran into an ERC error because KiCad's Raspberry Pi Pico symbol treats both `GND` and `AGND` as power output pins. Since these grounds are already connected internally on the Pico module, I marked `AGND` as No-Connect in the schematic to resolve the conflict.
-- **Choosing the Shunt Resistor & Output Terminals:** I went with a `2512` footprint for the `10mΩ` shunt resistor to accommodate a higher-power resistor, and a 5.0mm Phoenix screw terminal (`J2`) for the output connections. Since the supply is designed to deliver up to 3A, I wanted to make sure the output connections were secure.
+- **Pico `AGND` vs. `GND` Conflict:** Hit an ERC error because KiCad's Pico symbol treats both `GND` and `AGND` as power outputs. Since they're already tied together on the Pico board itself, I put a No-Connect flag on `AGND` to clear the error.
+- **Choosing the Shunt Resistor & Output Terminals:** Picked a `2512` footprint for the `10mΩ` shunt resistor so it can handle higher power, and a 5.0mm Phoenix screw terminal (`J2`) for the output so the wires stay secure up to 3A.
 
 ### Next Steps
-- Move the completed schematic into KiCad's PCB Editor, import all 35 components, configure the 4-layer board stackup, and start arranging and routing the traces.
+- Bring the schematic into KiCad's PCB Editor, pull in all 35 parts, set up the 4-layer stackup, and start placing and routing everything.
 
 ![Schematic](/images/Draft%201/Schematic.png)
 
@@ -62,17 +62,17 @@
 **Time Spent:** Started at 11:45 PM - Finished at 3:30 AM
 
 ### What I Did
-- Moved all 35 components from the schematic into KiCad's PCB Editor and set up an `85mm × 65mm` board with four copper layers: `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu`. I also added four M3 mounting holes, one at each corner.
-- Set up two net classes to handle the different trace widths: `Power` (`0.8mm`) for the higher-current connections and `Default` (`0.25mm`) for the remaining connections.
-- Used the two inner copper layers for dedicated ground and power planes, with `GND` on `In1.Cu` and `+3V3` on `In2.Cu`. I then routed the remaining signal and power connections across the front and back copper layers until KiCad showed **0 unrouted nets**.
-- Ran the Design Rules Checker (DRC), fixed the remaining issues, and got the board to pass with **0 errors**. After that, I checked the 3D PCB view to make sure the component placement looked right and exported the Gerber files and `Power-Supply-PCB.step` for manufacturing and enclosure design.
+- Imported all 35 parts from the schematic into the PCB Editor and set up an `85mm × 65mm` board with four layers: `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu`. Added four M3 mounting holes in the corners.
+- Made two net classes for trace widths: `Power` (`0.8mm`) for high-current traces and `Default` (`0.25mm`) for signals.
+- Used the inner layers as power and ground planes (`GND` on `In1.Cu` and `+3V3` on `In2.Cu`), then routed the rest of the traces on the front and back layers until KiCad showed **0 unrouted nets**.
+- Ran DRC, fixed the remaining clearance and silkscreen issues, and got **0 errors**. Checked the 3D view to make sure nothing collided, then exported the Gerbers and `Power-Supply-PCB.step` for the enclosure.
 
 ### Challenges & Decisions
-- **Choosing a 4-Layer Board:** I decided to use four layers instead of trying to fit everything onto a 2-layer board. There was quite a bit going on around the `MP8859` switching regulator, so having dedicated inner layers for ground and power helped keep the routing more organized and reduced congestion on the outer layers.
-- **USB-C Footprint Clearances:** I also had to check the clearances around the `TYPE-C-31-M-12` connector footprint, especially its internal alignment holes. Since I imported this footprint through the EasyEDA library, I wanted to make sure the dimensions and clearances were suitable for the PCB manufacturing process. I also checked for silkscreen markings overlapping the board edges.
+- **Choosing a 4-Layer Board:** Went with 4 layers instead of trying to cram everything onto a 2-layer board. Things got pretty tight around the `MP8859` regulator, so having dedicated inner layers for ground and power kept the outer layers much cleaner.
+- **USB-C Footprint Clearances:** Double-checked the clearances around the `TYPE-C-31-M-12` connector footprint, especially its internal alignment holes, since I pulled it from the EasyEDA library. Also made sure no silkscreen text crossed over the board edge.
 
 ### Next Steps
-- Import `Power-Supply-PCB.step` into **Fusion 360** and start designing the enclosure. I'll need to account for the USB-C input, Pico USB port, 1.3" OLED, rotary encoder, output enable switch, and 4mm banana plug posts. I'll also need to make sure the enclosure leaves enough room for the PCB mounting points and components.
+- Pull `Power-Supply-PCB.step` into **Fusion 360** and start modeling the enclosure around the USB-C port, Pico USB port, 1.3" OLED, rotary encoder, toggle switch, and 4mm banana posts.
 
 |![PCB](/images/Draft%201/PCB.png) | ![PCB](/images/Draft%201/PCB-3D.png) |
 | :---: | :---: |
@@ -96,21 +96,21 @@
 
 
 ### What I Did
-- Before moving on to Fusion 360, I decided to take another look at the entire design. During the review, I found several issues in the USB-C input, output enable circuit, and voltage/current sensing sections that needed to be addressed before moving forward.
-- Documented the schematic and BOM changes needed for the next revision:
+- Before jumping into Fusion 360, I went back over the whole circuit and caught a few bugs in the USB-C input, output enable logic, and voltage/current sensing that I needed to fix first.
+- Listed out what needed to change in the schematic and BOM for the next revision:
 
 | Block | What I noticed | What I planned to change |
 | --- | --- | --- |
-| **USB-C PD Input** | The rail was labeled `+20V`, but the `24kΩ` resistor on the `CH224K` requests 12V. The VBUS sense wiring needed a fix too. | Change the request to 15V with a `56kΩ` resistor on the `CH224K`, fix the VBUS sense wiring, and add an input check and eFuse before the main power stage turns on. |
-| **Output Enable** | The switch told the Pico the output was off, but it didn't disconnect the posts. The converter could still put its 5V startup output on the posts. | Add a normally open relay and require both the front switch and a deliberate arm signal from the Pico. |
-| **Voltage & Current** | The `MP8859` was already adjustable and the `INA226` could measure current, but the `OC` pin was unwired. | Add the current-limit network, change the output capacitor bank, and have the `INA226` read voltage at the posts after the relay. |
+| **USB-C PD Input** | I labeled the rail `+20V`, but a `24kΩ` resistor on the `CH224K` actually asks for 12V. The VBUS sense wiring also needed fixing. | Switch to a 15V request using a `56kΩ` resistor on the `CH224K`, fix the VBUS sense wiring, and add an input check and eFuse before the main power stage turns on. |
+| **Output Enable** | The toggle switch only told the Pico the output was off—it didn't physically disconnect the posts, so the converter's 5V startup voltage could still show up at the output. | Add a normally open relay and require both the front switch and an explicit arm signal from the Pico before closing it. |
+| **Voltage & Current** | The `MP8859` was adjustable and the `INA226` could read current, but I left the `OC` pin unwired. | Wire up the current-limit network, update the output capacitor bank, and move the `INA226` voltage sense to the posts after the relay. |
 
 ### Challenges & Decisions
-- **15V in, 20V out:** Request 15V from the USB-C supply and use the buck-boost converter for a **20.00V output setpoint**.
-- **Current at 20V:** With the input limited to about 2.6A at 15V, around 1.7A at 20V is the planning estimate. I'm not keeping the old 3A target at 20V for this revision.
+- **15V in, 20V out:** Ask for 15V from the USB-C charger and let the buck-boost converter step it up to **20.00V** at the top end.
+- **Current at 20V:** With the input capped around 2.6A at 15V, I'll get roughly 1.7A max at 20V, so I dropped the old 3A target at 20V for this revision.
 
 ### Next Steps
-- Make the schematic changes in KiCad, review the updated parts list, and run ERC before starting the PCB.
+- Update the schematic in KiCad, check the new parts list, and run ERC before redoing the PCB.
 
 ![Schematic](/images/kicad/schematic/pic34.jpg)
 
@@ -127,19 +127,19 @@
 **Time Spent:** Started at 2:00 PM - Finished at 6:30 PM
 
 ### What I Did
-- Updated the schematic while keeping the Raspberry Pi Pico, front-panel controls, `MP8859`, and `INA226` from the previous revision. I also reworked the USB-C input block. It now requests 15V through a `56kΩ` resistor on the `CH224K`, uses the corrected VBUS sense wiring, and includes a `TPS259470L` eFuse with an input current limit of approximately 2.6A.
-- Redesigned the output enable circuit by adding a normally open relay and a hardware latch that requires an explicit arm signal from the Pico. I also added a `TLV3012BIDBVR` to monitor the 5V auxiliary rail. The latch can reset if that rail is lost or if certain `MP8859` fault alerts are triggered.
-- Added the `MP8859` output current-limit network using `R16` and `C22`. I also revised the output capacitor bank to use two `10µF` capacitors (`C13` and `C14`) alongside a `100µF` bulk capacitor (`C26`).
-- Moved the `INA226` voltage sensing connection to the output posts, after the relay, so the voltage monitor measures the actual voltage being delivered at the terminals.
-- Updated BOM to match the current architecture.
+- Reworked the schematic while keeping the Pico, front controls, `MP8859`, and `INA226` from the first draft. Changed the USB-C input block to request 15V with a `56kΩ` resistor on the `CH224K`, fixed the VBUS sense wiring, and added a `TPS259470L` eFuse set to roughly a 2.6A input limit.
+- Redesigned the output enable circuit with a normally open relay and a hardware latch that needs an arm signal from the Pico. Added a `TLV3012BIDBVR` comparator to watch the 5V aux rail so the latch resets if that rail drops or if the `MP8859` throws a fault.
+- Hooked up the `MP8859` output current-limit network (`R16` and `C22`) and changed the output capacitors to two `10µF` ceramics (`C13` and `C14`) plus a `100µF` bulk cap (`C26`).
+- Moved the `INA226` voltage sense line to the output posts after the relay so it measures what's actually reaching the terminals.
+- Updated the BOM to match the new parts.
 
 ### Challenges & Decisions
-- **Output Enable Logic:** I kept the 5V auxiliary rail monitoring separate from the converter's own ready status. The firmware will need to read back the converter's configuration and status before sending the arm signal.
-- **Finalizing Capacitor Footprints:** I haven't assigned a footprint to `C26` yet because I still need to choose the exact capacitor. Its package and land pattern will depend on the component I select, so I'd rather finalize that before moving on to PCB placement and routing.
-- **USB-C Connector Rating:** While looking at the companies website I realized that the conector was ratehd for 5V / 3A; so I switched it out for `USB4105-GF-A` so it can handle 15V load.
+- **Output Enable Logic:** Kept the 5V aux rail check separate from the converter's ready status so the firmware has to read back the converter registers before sending the arm signal.
+- **Finalizing Capacitor Footprints:** Left the footprint for `C26` blank for now until I pick the exact capacitor part, since the hole spacing depends on which one I buy.
+- **USB-C Connector Rating:** Checked the datasheet and realized my old connector was only rated for 5V / 3A, so I swapped it for `USB4105-GF-A` to safely handle 15V.
 
 ### Next Steps
-- Verify the remaining footprints, including the exact land pattern for `C26`. After that, begin placing components, route the power paths and `INA226` sense traces, and run DRC when the PCB is finished.
+- Pick the exact part and footprint for `C26`, then start placing and routing the updated PCB and run DRC.
 
 ![PCB](/images/Draft%202/Schematic.png)
 
@@ -152,20 +152,20 @@
 **Time Spent:** Started at 6:30 PM - Finished at 11:00 PM
 
 ### What I Did
-- Finished placing all 84 footprints on the `85mm × 65mm` PCB. I arranged the USB-C connector along the rear edge, the Pico on the left, the converter stages near the center, and the shunt, INA226, and relay on the right. I kept the user controls along the front edge so they can be connected easily once the board is inside the enclosure.
-- Completed the routing across all four copper layers, with **766 track segments, 132 vias, and 0 unrouted connections**.
-- Finished PCB as a whole
+- Placed all 84 footprints on the `85mm × 65mm` board—USB-C at the back, Pico on the left, converter stages in the middle, and the shunt, `INA226`, and relay on the right, with the front controls along the front edge.
+- Routed all four layers by hand, ending up with **766 track segments, 132 vias, and 0 unrouted connections**.
+- Finished up the Rev 1 PCB layout.
 
 ### Challenges & Decisions
-- **Choosing the PCB Stackup:** I decided to stick with four layers instead of trying to fit everything onto a two-layer board. The first inner layer is specifically a solid GND plane, while the second is the power distribution for `+3V3`, `VIN`, and `5V`.
-- **INA226 Footprint:** The original footprint had DRC violations because the pad spacing was too small for my board's clearance rules (`0.15mm` versus the required `0.20mm`). I replaced it with a footprint based on TI's recommended `0.30mm × 1.45mm` land pattern, which passed all seven violations.
-- **USB-C Connector Locating Holes:** Two DRC violations remain around the USB-C connector's locating holes. The holes are `0.194mm` from nearby copper, below the board's `0.25mm` clearance rule. But, their positions match GCT's mechanical drawing, and they are used for plastic connections instead of electrical connections.
-- **PCB Layout Direction:** I kept the revised connector arrangement, with USB-C at the back and the controls at the front, instead of trying to match the original revision. This also allowed me to keep the high-current paths relatively short.
+- **Choosing the PCB Stackup:** Stuck with four layers—a solid `GND` plane on `In1.Cu` and power distribution (`+3V3`, `VIN`, and `5V`) on `In2.Cu`.
+- **INA226 Footprint:** The first footprint failed DRC because the pad gap was too tight for my rules (`0.15mm` vs `0.20mm`). Switched to TI's recommended `0.30mm × 1.45mm` land pattern and cleared all seven violations.
+- **USB-C Connector Locating Holes:** Left two DRC warnings around the USB-C connector's locating holes (`0.194mm` from copper vs my `0.25mm` rule), since they match GCT's mechanical drawing and are only for non-conductive plastic pegs.
+- **PCB Layout Direction:** Kept the USB-C port at the rear and controls at the front so the high-current paths stay short and easy to route.
 
 ### Next Steps
-- Start designing the enclosure in Fusion 360 around the finalized PCB dimensions and component positions.
-- Do another deep audit of the parts, PCB, and enclosure before submission.
-- Once the board is assembled, begin bench testing the 15V USB-C PD negotiation, protection circuits, and adjustable output under load.
+- Build the enclosure in Fusion 360 around the new PCB dimensions.
+- Double-check all parts, board files, and CAD models before submitting.
+- Once the parts come in, test the 15V PD negotiation, protection circuits, and output under load.
 
 | ![PCB](/images/Draft%202/PCB-3D.png) | ![PCB](/images/Draft%202/PCB.png) |
 | :--: | :--: |
@@ -179,17 +179,17 @@
 **Time Spent:** Started at 11:00 PM - Finished at 2:30 AM
 
 ### What I Did
-- Designed a 3D-printed enclosure around the PCB using Fusion 360. I went with a console-style design that has a blackish body, orange front, a steeper screen angle, and a flat front ledge for the controls.
-- Checked the enclosure to the actual PCB layout, which includes the four M3 mounting holes, rotary encoder and its push-button travel, rear USB-C openings, and internal component clearances.
-- Exported the full Fusion assembly as a STEP file with the PCB inside. I also exported separate print files for the base, cover, orange trim, OLED carrier, and a small OLED window gauge.
+- Modeled a 3D-printed enclosure in Fusion 360 around the PCB STEP file, going with a console-style shape, a black body, an orange front face, an angled screen bezel, and a flat ledge for the controls.
+- Lined up all cutouts and standoffs with the actual PCB: the four M3 mounting holes, encoder shaft and push travel, rear USB-C cutout, and internal part heights.
+- Exported the full assembly as a STEP file along with individual STLs/3MFs for the base, cover, orange front trim, OLED carrier, and a small OLED window test gauge.
 
 ### Challenges & Decisions
-- **One Knob Instead of Two:** The board uses a single Alps rotary encoder with a built-in push switch. Pressing it will switch between voltage and current-limit adjustment, while turning it will change the selected value. The front toggle switch only disconnects the output posts, allowing the Pico and OLED to remain powered while USB-C is connected.
-- **Choosing the Binding Posts:** I made sure that `Pomona 3760` binding posts are my best option. They support banana plugs, bare wires, and alligator clips, giving me some flexibility when connecting different things.
-- **OLED Mount Is Still Provisional:** I couldn't find an exact mechanical drawing for the HiLetgo display module, so I built the carrier around a generic reference drawing. I'll print the small OLED window gauge first and test it first.
+- **One Knob Instead of Two:** Used a single Alps rotary encoder with a push switch—pressing toggles between voltage and current limit, and turning adjusts the value. The toggle switch only cuts off the output posts so the Pico and screen stay on while plugged in.
+- **Choosing the Binding Posts:** Went with `Pomona 3760` binding posts since they take 4mm banana plugs, bare wire, and alligator clips.
+- **OLED Mount Is Still Provisional:** Couldn't find an official mechanical drawing for the HiLetgo OLED board, so I modeled the mount off a generic reference and made a small window gauge to test print first.
 
 ### Next Steps
-- Start writing the firmware, including encoder press-to-switch functionality for voltage and current-limit adjustment, `MP8859` control over I2C, and `INA226` voltage/current readings on the OLED.
+- Start writing the Pico firmware for the rotary encoder, `MP8859` I2C control, and `INA226` readings on the OLED.
 
 
 | | | | |
@@ -198,6 +198,7 @@
 | ![Empty Enclosure](/images/cad/empty%20enclosure.png) | ![Carrier](/images/cad/carrier.png) | ![Cover](/images/cad/cover.png) | ![Gauge](/images/cad/gauge.png) |
 
 *Above are the picture of final CADed parts *
+
 
 ---
 
@@ -265,6 +266,32 @@
 *Above is the picture of the updated bom.csv *
 
 ---
+
+## Session 10: December 19, 2026 - Pricing
+**Time Spent:** An Hour Spread Throughout Multiple Days
+
+### What I Did
+- Emailed companies and checked their websites for actual price listings.
+- Finalized the [BOM](bom.csv), made sure every row has a real price or an estimate behind it.
+- Updated [README.md](README.md) with the new pricing.
+
+### Challenges & Decisions
+- **Communication:** PCBWay took a few emails back and forth to pin down exactly what the quote covered (assembly, through-hole parts, the Pico headers, import duty). Some vendors don't show shipping until checkout, so those rows are estimates from their shipping pages.
+
+
+| ![code](/images/bom/01.png) | ![code](/images/bom/02.png) | ![code](/images/bom/03.png) | ![code](/images/bom/04.png) |
+| :--: | :--: | :--: | :--: |
+| ![code](/images/bom/05.png) | ![code](/images/bom/06.png) | ![code](/images/bom/07.png) | ![code](/images/bom/08.png) |
+| ![code](/images/bom/09.png) | ![code](/images/bom/10.png) | ![code](/images/bom/11.png) | ![code](/images/bom/12.png) |
+| ![code](/images/bom/13.png) | ![code](/images/bom/14.png) | ![code](/images/bom/15.png) | ![code](/images/bom/16.png) |
+| ![code](/images/bom/17.png) | ![code](/images/bom/18.png) | ![code](/images/bom/19.png) | [Part Sheet from PCBWay](/images/bom/PCBWay-2026-12-25-One-Board.xls) |
+
+
+*Above are pictures of the parts and receipts of the communication between me and PCBWay* 
+
+---
+
+
 
 ## Software Used: 
 - FreeCAD and Fusion (Fusion wasn't working for a bit so I used FreeCAD)
