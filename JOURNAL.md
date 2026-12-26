@@ -24,9 +24,9 @@
 
 | | | | |
 | :---: | :---: | :---: | :---: |
-| ![pic0](/images/miscellaneous/image.png) | ![pic1](/images/kicad/installation/pic1.png) | ![pic2](/images/kicad/installation/pic2.png) | ![pic3](/images/kicad/installation/pic3.png) |
-| ![pic4](/images/kicad/installation/pic4.png) | ![pic5](/images/kicad/installation/pic1.png) | ![pic7](/images/kicad/schematic/pic7.png) | ![pic8](/images/kicad/schematic/pic8.png) |
-| ![pic9](/images/kicad/schematic/pic9.png) | ![pic10](/images/kicad/schematic/pic10.png) | ![pic11](/images/kicad/schematic/pic11.png) | ![pic12](/images/kicad/schematic/pic12.png) | 
+| ![pic0](images/miscellaneous/image.png) | ![pic1](images/kicad/installation/pic1.png) | ![pic2](images/kicad/installation/pic2.png) | ![pic3](images/kicad/installation/pic3.png) |
+| ![pic4](images/kicad/installation/pic4.png) | ![pic5](images/kicad/installation/pic1.png) | ![pic7](images/kicad/schematic/pic7.png) | ![pic8](images/kicad/schematic/pic8.png) |
+| ![pic9](images/kicad/schematic/pic9.png) | ![pic10](images/kicad/schematic/pic10.png) | ![pic11](images/kicad/schematic/pic11.png) | ![pic12](images/kicad/schematic/pic12.png) | 
 
 
 
@@ -48,10 +48,10 @@
 ### Next Steps
 - Bring the schematic into KiCad's PCB Editor, pull in all 35 parts, set up the 4-layer stackup, and start placing and routing everything.
 
-![Schematic](/images/Draft%201/Schematic.png)
+![Schematic](images/Draft%201/Schematic.png)
 
 
-| ![pic14](/images/kicad/schematic/erc/pic14.png) | ![pic15](/images/kicad/schematic/erc/pic15.png) |
+| ![pic14](images/kicad/schematic/erc/pic14.png) | ![pic15](images/kicad/schematic/erc/pic15.png) |
 | :---: | :---: |
 
 *Above are KiCad ERC report errors and warnings [exported from KiCAD]*
@@ -74,17 +74,17 @@
 ### Next Steps
 - Pull `Power-Supply-PCB.step` into **Fusion 360** and start modeling the enclosure around the USB-C port, Pico USB port, 1.3" OLED, rotary encoder, toggle switch, and 4mm banana posts.
 
-|![PCB](/images/Draft%201/PCB.png) | ![PCB](/images/Draft%201/PCB-3D.png) |
+|![PCB](images/Draft%201/PCB.png) | ![PCB](images/Draft%201/PCB-3D.png) |
 | :---: | :---: |
 
 *Above are the final design pictures of the PCB*
 
 
-| ![pic16](/images/kicad/pcb/pic16.png) | ![pic17](/images/kicad/pcb/pic17.png) | ![pic18](/images/kicad/pcb/pic18.png) | ![pic19](/images/kicad/pcb/pic19.png) |
+| ![pic16](images/kicad/pcb/pic16.png) | ![pic17](images/kicad/pcb/pic17.png) | ![pic18](images/kicad/pcb/pic18.png) | ![pic19](images/kicad/pcb/pic19.png) |
 | :---: | :---: | :---: | :---: |
-| ![pic20](/images/kicad/pcb/pic20.png) | ![pic21](/images/kicad/pcb/pic21.png) | ![pic22](/images/kicad/pcb/pic22.png) | ![pic23](/images/kicad/pcb/pic23.png) |
-| ![pic24](/images/kicad/pcb/pic24.png) | ![pic25](/images/kicad/pcb/pic25.png) | ![pic26](/images/kicad/pcb/pic26.png) | ![pic27](/images/kicad/pcb/pic27.png) |
-| ![pic28](/images/kicad/pcb/pic28.png) | ![pic29](/images/kicad/pcb/pic29.png) | ![pic30](/images/kicad/pcb/pic30.png) | ![pic31](/images/kicad/pcb/pic31.png) | | | |
+| ![pic20](images/kicad/pcb/pic20.png) | ![pic21](images/kicad/pcb/pic21.png) | ![pic22](images/kicad/pcb/pic22.png) | ![pic23](images/kicad/pcb/pic23.png) |
+| ![pic24](images/kicad/pcb/pic24.png) | ![pic25](images/kicad/pcb/pic25.png) | ![pic26](images/kicad/pcb/pic26.png) | ![pic27](images/kicad/pcb/pic27.png) |
+| ![pic28](images/kicad/pcb/pic28.png) | ![pic29](images/kicad/pcb/pic29.png) | ![pic30](images/kicad/pcb/pic30.png) | ![pic31](images/kicad/pcb/pic31.png) | | | |
 
 *Above are the picture of process of designing the PCB*
 
@@ -112,11 +112,11 @@
 ### Next Steps
 - Update the schematic in KiCad, check the new parts list, and run ERC before redoing the PCB.
 
-![Schematic](/images/kicad/schematic/pic34.jpg)
+![Schematic](images/kicad/schematic/pic34.jpg)
 
 *Above is the picture of one of the parts that was being reviewed*
 
-![Notes Draft](/images/kicad/schematic/pic35.png)
+![Notes Draft](images/kicad/schematic/pic35.png)
 
 *Above is the picture of the draft of the notes that are written in here*
 
@@ -141,7 +141,7 @@
 ### Next Steps
 - Pick the exact part and footprint for `C26`, then start placing and routing the updated PCB and run DRC.
 
-![PCB](/images/Draft%202/Schematic.png)
+![PCB](images/Draft%202/Schematic.png)
 
 *Above is the picture of final redesigned Schematic*
 
@@ -167,7 +167,7 @@
 - Double-check all parts, board files, and CAD models before submitting.
 - Once the parts come in, test the 15V PD negotiation, protection circuits, and output under load.
 
-| ![PCB](/images/Draft%202/PCB-3D.png) | ![PCB](/images/Draft%202/PCB.png) |
+| ![PCB](images/Draft%202/PCB-3D.png) | ![PCB](images/Draft%202/PCB.png) |
 | :--: | :--: |
 
 *Above are the picture of final redesigned PCB*
@@ -194,8 +194,8 @@
 
 | | | | |
 | :---: | :---: | :---: | :---: |
-| ![Enclosure Without Top](/images/cad/enclosure%20without%20top.png) | ![Front Insert](/images/cad/front%20insert.png) | ![Base](/images/cad/base.png) | ![Filled Enclosure](/images/cad/filled%20enclosure.png) |
-| ![Empty Enclosure](/images/cad/empty%20enclosure.png) | ![Carrier](/images/cad/carrier.png) | ![Cover](/images/cad/cover.png) | ![Gauge](/images/cad/gauge.png) |
+| ![Enclosure Without Top](images/cad/enclosure%20without%20top.png) | ![Front Insert](images/cad/front%20insert.png) | ![Base](images/cad/base.png) | ![Filled Enclosure](images/cad/filled%20enclosure.png) |
+| ![Empty Enclosure](images/cad/empty%20enclosure.png) | ![Carrier](images/cad/carrier.png) | ![Cover](images/cad/cover.png) | ![Gauge](images/cad/gauge.png) |
 
 *Above are the picture of final CADed parts*
 
@@ -216,7 +216,7 @@
 ### Next Steps
 - Add the voltage and current settings, read the output with the `INA226`, and hook up the knob and front switch in the code.
 
-![pic18](/images/code/code_part1.png)
+![pic18](images/code/code_part1.png)
 
 ---
 
@@ -257,11 +257,11 @@
 ### Next Steps
 - Buy, Build and Test
 
-![code](/images/code/code_part3.png)
+![code](images/code/code_part3.png)
 
 *Above is the picture of the updated code*
 
-![csv](/images/miscellaneous/csv.png)
+![csv](images/miscellaneous/csv.png)
 
 *Above is the picture of the updated bom.csv*
 
@@ -282,12 +282,12 @@
 - Buy, Build and Test
 
 
-| ![code](/images/bom/01.png) | ![code](/images/bom/02.png) | ![code](/images/bom/03.png) | ![code](/images/bom/04.png) |
+| ![code](images/bom/01.png) | ![code](images/bom/02.png) | ![code](images/bom/03.png) | ![code](images/bom/04.png) |
 | :--: | :--: | :--: | :--: |
-| ![code](/images/bom/05.png) | ![code](/images/bom/06.png) | ![code](/images/bom/07.png) | ![code](/images/bom/08.png) |
-| ![code](/images/bom/09.png) | ![code](/images/bom/10.png) | ![code](/images/bom/11.png) | ![code](/images/bom/12.png) |
-| ![code](/images/bom/13.png) | ![code](/images/bom/14.png) | ![code](/images/bom/15.png) | ![code](/images/bom/16.png) |
-| ![code](/images/bom/17.png) | ![code](/images/bom/18.png) | ![code](/images/bom/19.png) | [Part Sheet from PCBWay](/images/bom/PCBWay-2026-12-25-One-Board.xls) |
+| ![code](images/bom/05.png) | ![code](images/bom/06.png) | ![code](images/bom/07.png) | ![code](images/bom/08.png) |
+| ![code](images/bom/09.png) | ![code](images/bom/10.png) | ![code](images/bom/11.png) | ![code](images/bom/12.png) |
+| ![code](images/bom/13.png) | ![code](images/bom/14.png) | ![code](images/bom/15.png) | ![code](images/bom/16.png) |
+| ![code](images/bom/17.png) | ![code](images/bom/18.png) | ![code](images/bom/19.png) | [Part Sheet from PCBWay](images/bom/PCBWay-2026-12-25-One-Board.xls) |
 
 
 *Above are pictures of the parts and receipts of the communication between me and PCBWay* 
@@ -296,7 +296,7 @@
 
 
 
-## Software Used: 
+**Software Used:** 
 - FreeCAD and Fusion (Fusion wasn't working for a bit so I used FreeCAD)
 - Arduino IDE
 - KiCAD
