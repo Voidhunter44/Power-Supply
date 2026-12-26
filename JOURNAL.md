@@ -1,7 +1,7 @@
 # Project Journal: Programmable Bench Power Supply
 
 ## Session 1: December 17, 2026 — Project Planning, KiCad Setup & Full Schematic
-**Time Spent:** Started at 12:30 PM - Finished at 6:30 PM
+**Total time spent: 6h**
 
 ### What I Did
 - Set up the repo folders (`/pcb`, `/cad`, `/firmware`, `/images`).
@@ -33,7 +33,7 @@
 ---
 
 ## Session 2: December 17, 2026 — Schematic ERC & Footprint Assignment
-**Time Spent:** Started at 8:30 PM - Finished at 11:30 PM
+**Total time spent: 3h**
 
 ### What I Did
 - Finished wiring the output side of the `MP8859GQ-0000-Z`, including the `10mΩ` current shunt resistor (`R5`), `INA226AIDGSR` voltage/current monitor, and `SS34` output diode.
@@ -59,7 +59,7 @@
 ---
 
 ## Session 3: December 17–18, 2026 — 4-Layer PCB Routing, DRC & Gerber Export
-**Time Spent:** Started at 11:45 PM - Finished at 3:30 AM
+**Total time spent: 3.75h**
 
 ### What I Did
 - Imported all 35 parts from the schematic into the PCB Editor and set up an `85mm × 65mm` board with four layers: `F.Cu`, `In1.Cu`, `In2.Cu`, and `B.Cu`. Added four M3 mounting holes in the corners.
@@ -92,7 +92,7 @@
 ---
 
 ## Session 4: December 18, 2026 — Design Review & Power Architecture Revisions
-**Time Spent:** Started at 9:30 AM - Finished at 12:00 PM
+**Total time spent: 2.5h**
 
 
 ### What I Did
@@ -124,7 +124,7 @@
 
 
 ## Session 5: December 18, 2026 — Revised KiCad Schematic
-**Time Spent:** Started at 2:00 PM - Finished at 6:30 PM
+**Total time spent: 4.5h**
 
 ### What I Did
 - Reworked the schematic while keeping the Pico, front controls, `MP8859`, and `INA226` from the first draft. Changed the USB-C input block to request 15V with a `56kΩ` resistor on the `CH224K`, fixed the VBUS sense wiring, and added a `TPS259470L` eFuse set to roughly a 2.6A input limit.
@@ -149,7 +149,7 @@
 
 
 ## Session 6: December 18, 2026 — BOM Finalization, PCB Placement & Routing
-**Time Spent:** Started at 6:30 PM - Finished at 11:00 PM
+**Total time spent: 4.5h**
 
 ### What I Did
 - Placed all 84 footprints on the `85mm × 65mm` board—USB-C at the back, Pico on the left, converter stages in the middle, and the shunt, `INA226`, and relay on the right, with the front controls along the front edge.
@@ -176,7 +176,7 @@
 
 
 ## Session 7: December 18–19, 2026 — Fusion 360 Enclosure Design
-**Time Spent:** Started at 11:00 PM - Finished at 2:30 AM
+**Total time spent: 3.5h**
 
 ### What I Did
 - Modeled a 3D-printed enclosure in Fusion 360 around the PCB STEP file, going with a console-style shape, a black body, an orange front face, an angled screen bezel, and a flat ledge for the controls.
@@ -204,7 +204,7 @@
 
 
 ## Session 8: December 19, 2026 - Pico and Regulator Setup
-**Time Spent:** Started at 2:45 AM - Finished at 3:30 AM
+**Total time spent: 0.75h**
 
 ### What I Did
 - Set up I2C on the Pico using the pins from the PCB. I started with the `MP8859` and read its chip ID to make sure the Pico was looking at the right part.
@@ -222,7 +222,7 @@
 
 
 ## Session 9: December 19, 2026 - Output Controls and Readings
-**Time Spent:** Started at 9:30 AM - Finished at 2:30 PM
+**Total time spent: 5h**
 
 ### What I Did
 - Added the voltage and current limit settings for the `MP8859`. I made sure the Pico reads the settings back before it lets the output turn on.
@@ -242,7 +242,7 @@
 ---
 
 ## Session 10: December 19, 2026 - OLED and Firmware Testing
-**Time Spent:** Started at 2:30 PM - Finished at 3:30 PM
+**Total time spent: 1h**
 
 ### What I Did
 - Added code for `SSD1309` screen. It shows what I set, what the posts are actually reading, and if the output is on or off. I added a marker next to whichever setting the knob is changing.
@@ -268,7 +268,7 @@
 ---
 
 ## Session 11: December 21-26, 2026 - Pricing
-**Time Spent:** 1 Hour
+**Total time spent: 1h**
 
 ### What I Did
 - Emailed companies and checked their websites for actual price listings.
