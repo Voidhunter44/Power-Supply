@@ -54,7 +54,7 @@
 | ![pic14](/images/kicad/schematic/erc/pic14.png) | ![pic15](/images/kicad/schematic/erc/pic15.png) |
 | :---: | :---: |
 
-*Above are KiCad ERC report errors and warnings [exported from KiCAD].*
+*Above are KiCad ERC report errors and warnings [exported from KiCAD]*
 
 ---
 
@@ -77,7 +77,7 @@
 |![PCB](/images/Draft%201/PCB.png) | ![PCB](/images/Draft%201/PCB-3D.png) |
 | :---: | :---: |
 
-*Above are the final design pictures of the PCB *
+*Above are the final design pictures of the PCB*
 
 
 | ![pic16](/images/kicad/pcb/pic16.png) | ![pic17](/images/kicad/pcb/pic17.png) | ![pic18](/images/kicad/pcb/pic18.png) | ![pic19](/images/kicad/pcb/pic19.png) |
@@ -86,7 +86,7 @@
 | ![pic24](/images/kicad/pcb/pic24.png) | ![pic25](/images/kicad/pcb/pic25.png) | ![pic26](/images/kicad/pcb/pic26.png) | ![pic27](/images/kicad/pcb/pic27.png) |
 | ![pic28](/images/kicad/pcb/pic28.png) | ![pic29](/images/kicad/pcb/pic29.png) | ![pic30](/images/kicad/pcb/pic30.png) | ![pic31](/images/kicad/pcb/pic31.png) | | | |
 
-*Above are the picture of process of designing the PCB *
+*Above are the picture of process of designing the PCB*
 
 
 ---
@@ -114,11 +114,11 @@
 
 ![Schematic](/images/kicad/schematic/pic34.jpg)
 
-*Above is the picture of one of the parts that was being reviewed *
+*Above is the picture of one of the parts that was being reviewed*
 
 ![Notes Draft](/images/kicad/schematic/pic35.png)
 
-*Above is the picture of the draft of the notes that are written in here *
+*Above is the picture of the draft of the notes that are written in here*
 
 ---
 
@@ -143,7 +143,7 @@
 
 ![PCB](/images/Draft%202/Schematic.png)
 
-*Above is the picture of final redesigned Schematic *
+*Above is the picture of final redesigned Schematic*
 
 ---
 
@@ -170,7 +170,7 @@
 | ![PCB](/images/Draft%202/PCB-3D.png) | ![PCB](/images/Draft%202/PCB.png) |
 | :--: | :--: |
 
-*Above are the picture of final redesigned PCB *
+*Above are the picture of final redesigned PCB*
 
 ---
 
@@ -197,7 +197,7 @@
 | ![Enclosure Without Top](/images/cad/enclosure%20without%20top.png) | ![Front Insert](/images/cad/front%20insert.png) | ![Base](/images/cad/base.png) | ![Filled Enclosure](/images/cad/filled%20enclosure.png) |
 | ![Empty Enclosure](/images/cad/empty%20enclosure.png) | ![Carrier](/images/cad/carrier.png) | ![Cover](/images/cad/cover.png) | ![Gauge](/images/cad/gauge.png) |
 
-*Above are the picture of final CADed parts *
+*Above are the picture of final CADed parts*
 
 
 ---
@@ -259,16 +259,16 @@
 
 ![code](/images/code/code_part3.png)
 
-*Above is the picture of the updated code *
+*Above is the picture of the updated code*
 
 ![csv](/images/miscellaneous/csv.png)
 
-*Above is the picture of the updated bom.csv *
+*Above is the picture of the updated bom.csv*
 
 ---
 
-## Session 11: December 19, 2026 - Pricing
-**Time Spent:** An Hour Spread Throughout Multiple Days
+## Session 11: December 21-26, 2026 - Pricing
+**Time Spent:** 1 Hour
 
 ### What I Did
 - Emailed companies and checked their websites for actual price listings.
@@ -276,7 +276,7 @@
 - Updated [README.md](README.md) with the new pricing.
 
 ### Challenges & Decisions
-- **Communication:** PCBWay took a few emails back and forth to pin down exactly what the quote covered (assembly, through-hole parts, the Pico headers, import duty). Some vendors don't show shipping until checkout, so those rows are estimates from their shipping pages.
+- **Communication:** PCBWay took a few emails back and forth to pin down exactly what the quote covered (assembly, through-hole parts, the Pico headers, import duty). Some vendors don't show shipping until checkout, so some of the rows are estimates from their shipping pages.
 
 ### Next Steps
 - Buy, Build and Test
